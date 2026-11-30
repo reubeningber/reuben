@@ -206,6 +206,19 @@ Defined in `Header.astro`:
 
 `/changelog` (`src/pages/changelog.astro`) is a hand-maintained, reverse-chronological log of *site* changes — new pages, features, redesigns, engineering — sourced from PR/commit history. It's not automated like the reading sync above; there's no script that regenerates it. When you merge a PR that changes the site itself (not routine content like an article, field note, or photo), add an entry to the `entries` array at the top of the file: `{ date, title, url }`, newest first, `url` pointing at that PR (or commit, for pre-PR-era entries) on GitHub. Skip entries for: individual articles/field notes/photos (those have their own archives, linked from the page's intro), and automated PRs like the weekly Goodreads reading sync.
 
+**Add the entry in the same PR, not after merge.** Waiting until after the merge is how entries kept getting missed (two backfills so far: #59 and #83). The workflow for any PR you open:
+
+1. Decide whether it's changelog-worthy (rules below).
+2. If it is, open the PR, then push a follow-up commit to the same branch that adds the entry, with `url` pointing at the new PR number. You only learn the number once the PR exists.
+3. End the PR description with a `Changelog:` line saying what you did: `Changelog: added` or `Changelog: skipped (routine content)`. A PR without that line isn't finished.
+
+What counts:
+- **Log:** new pages, page sections, features, layout or design changes, SEO/accessibility work, analytics, CI/deploy/tooling changes (e.g. Node version bumps), tests, and new developer docs (e.g. first publishing `AGENTS.md`, adding `docs/`). New sections on existing pages count too (e.g. TINKERING on /now, #82).
+- **Skip:** articles, field notes, photos, Pages CMS edits, automated Goodreads-sync PRs, copy refreshes inside an existing section (e.g. a monthly /now text update, /friends links, colophon wording), README tidy-ups, edits to existing docs (including this one), and changelog backfills themselves.
+- When unsure, log it. A slightly long changelog is better than another backfill.
+
+**Before opening a PR, check for gaps:** compare `gh pr list --state merged --limit 20` against the top of `entries`, and add anything site-facing that's missing to your PR.
+
 ## SEO & Structured Data
 
 - `BaseLayout.astro` includes a `Person` schema for Reuben site-wide
