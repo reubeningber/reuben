@@ -1,11 +1,23 @@
 // Content for /work/ and /resume/, taken from Reuben's resume draft.
 // Keep both pages in sync by editing this file, not the pages.
 
+// Resume summary, used on /resume/.
 export const pitch =
-  "Hands-on engineering leader with 13 years building software for people who aren’t engineers: newsroom editors, agency clients and, before that, a legislative team. I work out what users need, ship the smallest useful version across existing systems, and improve it once it’s in use. Recent work includes an AI drafting tool used by about 12 newsletter editors and a reader Q&A feature tested with evals.";
+  "Hands-on engineering leader with more than 13 years building software for people who aren’t engineers: newsroom editors, agency clients and, before that, a legislative team. I work out what users need, ship the smallest useful version across existing systems, and improve it once it’s in use. Recent work includes an AI drafting tool used by 12 newsletter editors and a reader Q&A feature tested with evals.";
 
+// Intro for /work/: the same story as the resume summary, told less formally.
+export const workIntro =
+  "For more than 13 years I’ve built software for people who don’t write code: newsroom editors at Business Insider, agency clients and, before that, a legislative team. I start by working out what people actually need, ship the smallest version that helps, and keep improving it once it’s in use. Lately that’s meant AI, including a newsletter drafting tool for 12 editors and a reader Q&A feature we tested with evals.";
+
+// Shared by the Open to Work box on /work/ and the expandable banner on every page.
 export const lookingFor =
   "I’m looking for Forward Deployed Engineer, engineering leadership or product engineering roles, in New York City or remote.";
+
+export const contactLinks: { href: string; label: string; external?: boolean }[] = [
+  { href: "/resume/", label: "Resume" },
+  { href: "mailto:hello@reubeningber.com", label: "Email Me" },
+  { href: "https://linkedin.com/in/reubeningber", label: "LinkedIn", external: true },
+];
 
 export interface WorkItem {
   id: string;
@@ -21,7 +33,7 @@ export const selectedWork: WorkItem[] = [
     title: "AI newsletter drafting tool",
     context: "Business Insider, 2026",
     description:
-      "I built a system that picks five new articles for a newsletter and drafts its introduction, guided by 50–100 examples chosen by editors, article metrics and recency. It grew from six newsletters to 10, and about 12 editors used it, saving an estimated one to two hours each per newsletter day. As we refined the prompt, their changes fell from a few articles to about one a week across all newsletters.",
+      "I built a system that picks five new articles for a newsletter and drafts its introduction, guided by 50–100 examples chosen by editors, article metrics and recency. It grew from six newsletters to 10, and 12 editors used it, saving an estimated one to two hours each per newsletter day. As we refined the prompt, their changes fell from a few articles to about one a week across all newsletters.",
   },
   {
     id: "ai-question-and-answer-feature",

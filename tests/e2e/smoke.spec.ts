@@ -63,12 +63,21 @@ test('sitemap.xml is valid XML with expected static routes', async ({ request })
   expect(xml).toContain('<loc>https://reubeningber.com/field-notes/</loc>');
 });
 
-test('the open-to-work banner links to the work page, resume and sample work', async ({ page }) => {
+test('the open-to-work banner links to the resume, email and LinkedIn, and expands', async ({ page }) => {
   await page.goto('/');
   const banner = page.getByRole('navigation', { name: 'Open to work' });
-  await expect(banner.locator('a[href="/work/"]')).toBeVisible();
   await expect(banner.locator('a[href="/resume/"]')).toBeVisible();
-  await expect(banner.locator('a[href="/work/#selected-work"]')).toBeVisible();
+  await expect(banner.locator('a[href="mailto:hello@reubeningber.com"]')).toBeVisible();
+  await expect(banner.locator('a[href="https://linkedin.com/in/reubeningber"]')).toBeVisible();
+
+  const toggle = banner.getByRole('button', { name: /open to work/i });
+  const panel = page.locator('#open-to-work-panel');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(panel).toBeHidden();
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await expect(panel).toBeVisible();
+  await expect(panel).toContainText('Forward Deployed Engineer');
 });
 
 test('the work and resume pages render', async ({ page }) => {

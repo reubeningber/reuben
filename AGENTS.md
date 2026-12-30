@@ -34,7 +34,7 @@ src/
     PostLayout.astro    # Wraps BaseLayout for article pages; handles image display, post nav
   components/
     Header.astro        # Site nav (START HERE, WORK, ARTICLES, FIELD NOTES, PHOTOS, CONTACT)
-    OpenToWorkBanner.astro # Orange strip above the header on every page (Open to Work | Resume | Sample Work); remove from BaseLayout once Reuben takes a new role
+    OpenToWorkBanner.astro # Orange strip above the header on every page: OPEN TO WORK (expands to the same message as the /work/ box) | Resume | Email Me | LinkedIn, all from src/data/work.ts; remove from BaseLayout once Reuben takes a new role
     Footer.astro        # Footer
     PostList.astro      # Renders post cards (top 4) + list (remaining); used on homepage and /articles/
     Breadcrumbs.astro   # Breadcrumb nav component
