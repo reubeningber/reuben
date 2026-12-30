@@ -217,15 +217,15 @@ const relatedPosts = frontmatter?.category
     <!-- Post Navigation -->
     {(previousPost || nextPost) && (
       <nav class="border-t border-gray-200 mt-12 pt-6">
-        <div class="flex justify-between items-center text-sm">
+        <div class="flex justify-between items-center gap-1 text-sm">
           <!-- Previous Post -->
-          <div class="flex-1">
+          <div class="flex-1 min-w-0">
             {previousPost ? (
-              <a href={`/articles/${previousPost.slug}/`} class="inline-flex items-center text-secondary transition-colors group">
-                <svg class="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <a href={`/articles/${previousPost.slug}/`} class="flex items-center max-w-full text-secondary transition-colors group">
+                <svg class="w-4 h-4 mr-2 shrink-0 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
                 </svg>
-                <span class="truncate max-w-[200px]">{previousPost.data.title}</span>
+                <span class="min-w-0 truncate sm:max-w-[200px]">{previousPost.data.title}</span>
               </a>
             ) : (
               <div></div>
@@ -233,18 +233,18 @@ const relatedPosts = frontmatter?.category
           </div>
           
           <!-- Center - Articles Link -->
-          <div class="flex-shrink-0 mx-4">
-            <a href="/articles/" class="text-secondary transition-colors font-medium">
+          <div class="flex-shrink-0 mx-3 sm:mx-4">
+            <a href="/articles/" class="text-secondary transition-colors font-medium whitespace-nowrap">
               All Articles
             </a>
           </div>
           
           <!-- Next Post -->
-          <div class="flex-1 text-right">
+          <div class="flex-1 min-w-0 flex justify-end">
             {nextPost ? (
-              <a href={`/articles/${nextPost.slug}/`} class="inline-flex items-center text-secondary transition-colors group">
-                <span class="truncate max-w-[200px]">{nextPost.data.title}</span>
-                <svg class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <a href={`/articles/${nextPost.slug}/`} class="flex items-center max-w-full text-secondary transition-colors group">
+                <span class="min-w-0 truncate sm:max-w-[200px]">{nextPost.data.title}</span>
+                <svg class="w-4 h-4 ml-2 shrink-0 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
                 </svg>
               </a>
