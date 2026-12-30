@@ -1,6 +1,7 @@
 ---
 import Base from "./BaseLayout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
+import PostRow from "../components/PostRow.astro";
 import { getCollection } from 'astro:content';
 import { getImageConfig as getCloudinaryConfig, getOgImageUrl } from '../utils/cloudinary';
 import { seriesForPost } from '../data/series';
@@ -25,7 +26,7 @@ function formatDateOnly(dateValue: string | Date | null | undefined) {
     year: 'numeric',
     month: 'short',
     day: 'numeric'
-  }).format(date).toUpperCase();
+  }).format(date);
 }
 
 /**
@@ -96,7 +97,7 @@ const relatedPosts = frontmatter?.category
       .slice(0, 3)
   : [];
 ---
-<Base title={`${frontmatter?.title || 'Blog Post'} · Reuben Ingber`} description={metaDescription} ogImage={ogImage} keywords={frontmatter?.tags?.join(', ')}>
+<Base title={`${frontmatter?.title || 'Blog Post'} · Reuben Ingber`} description={metaDescription} ogImage={ogImage} ogType="article" keywords={frontmatter?.tags?.join(', ')}>
   <!-- Blog Post Structured Data -->
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(blogPostingSchema)}></script>
   {frontmatter?.canonicalURL && (
@@ -168,65 +169,47 @@ const relatedPosts = frontmatter?.category
     )}
     
     <header class="mb-6 pb-4 border-b border-gray-200">
-      <div class="flex items-center gap-2 text-sm font-semibold tracking-wide">
+      <div class="flex items-center gap-2 text-sm font-semibold">
         <time datetime={getDateOnlyIso(frontmatter?.pubDate)} class="text-secondary">
           {formatDateOnly(frontmatter?.pubDate) || frontmatter?.pubDate}
         </time>
         {frontmatter?.category && (
           <>
-            <span class="text-gray-300">|</span>
-            <a href={`/articles/category/${frontmatter.category.toLowerCase().replace(/\s+/g, '-')}/`} class="text-accent hover:underline no-underline">
-              {frontmatter.category.toUpperCase()}
+            <span class="text-secondary">in</span>
+            <a href={`/articles/category/${frontmatter.category.toLowerCase().replace(/\s+/g, '-')}/`} class="link">
+              {frontmatter.category}
             </a>
           </>
         )}
       </div>
-      <h1 class="text-3xl font-bold mt-2 text-primary tracking-wide">{(frontmatter?.title || 'Blog Post').toUpperCase()}</h1>
+      <h1 class="font-serif text-4xl md:text-5xl font-semibold leading-tight mt-2 text-primary">{(frontmatter?.title || 'Blog Post')}</h1>
       {frontmatter?.subTitle && (
-        <p class="text-lg text-accent mt-3 font-medium leading-relaxed">{frontmatter.subTitle}</p>
+        <p class="text-lg text-secondary mt-3 leading-relaxed">{frontmatter.subTitle}</p>
       )}
     </header>
     
-    <div class="prose prose-lg prose-neutral max-w-none prose-headings:text-primary prose-headings:font-bold prose-headings:tracking-wide prose-h2:text-3xl prose-h2:mt-12 prose-h2:mb-6 prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-4 prose-p:text-gray-800 prose-p:leading-relaxed prose-p:mb-6 prose-strong:text-primary prose-strong:font-semibold prose-a:text-accent prose-a:no-underline hover:prose-a:underline prose-hr:border-gray-200 prose-hr:my-12 prose-ul:my-6 prose-ul:pl-6 prose-ol:my-6 prose-ol:pl-6 prose-li:text-gray-800 prose-li:leading-relaxed prose-li:mb-2 prose-li:marker:text-accent">
+    <div class="prose">
       <slot />
     </div>
 
     <!-- Series (pillar page) links -->
     {postSeries.map(s => (
       <p class="mt-12 text-lg text-gray-800">
-        This post is part of <a href={`/${s.slug}/`} class="text-accent font-semibold underline underline-offset-2">{s.title}</a>, a collection of everything I've written on the topic.
+        This post is part of <a href={`/${s.slug}/`} class="link font-semibold">{s.title}</a>, a collection of everything I've written on the topic.
       </p>
     ))}
 
     <!-- Start Here CTA -->
     <p class={`${postSeries.length ? 'mt-4' : 'mt-12'} text-lg text-gray-800`}>
-      New here? <a href="/start-here/" class="text-accent font-semibold underline underline-offset-2">Start here →</a>
+      New here? <a href="/start-here/" class="link font-semibold">Start here</a>
     </p>
 
     <!-- Related Posts -->
     {relatedPosts.length > 0 && (
       <aside class="border-t border-gray-200 mt-12 pt-6">
-        <h2 class="text-lg font-bold text-primary tracking-wide mb-4">MORE IN {frontmatter.category.toUpperCase()}</h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {relatedPosts.map((post: import('astro:content').CollectionEntry<'posts'>) => (
-            <article class="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-sm transition-shadow">
-              <time class="text-xs text-secondary font-medium block mb-1">
-                {(() => {
-                  const dateStr = post.data.pubDate instanceof Date
-                    ? post.data.pubDate.toISOString().split('T')[0]
-                    : String(post.data.pubDate);
-                  const [year, month, day] = dateStr.split('-');
-                  const d = new Date(parseInt(year), parseInt(month) - 1, parseInt(day));
-                  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-                })()}
-              </time>
-              <h3 class="text-sm font-semibold text-primary leading-snug">
-                <a href={`/articles/${post.slug}/`} class="hover:text-accent no-underline">
-                  {post.data.title}
-                </a>
-              </h3>
-            </article>
-          ))}
+        <h2 class="font-serif text-2xl font-semibold text-primary mb-2">More in {frontmatter.category}</h2>
+        <div>
+          {relatedPosts.map((post: import('astro:content').CollectionEntry<'posts'>) => <PostRow post={post} />)}
         </div>
       </aside>
     )}
@@ -234,15 +217,15 @@ const relatedPosts = frontmatter?.category
     <!-- Post Navigation -->
     {(previousPost || nextPost) && (
       <nav class="border-t border-gray-200 mt-12 pt-6">
-        <div class="flex justify-between items-center text-sm">
+        <div class="flex justify-between items-center gap-1 text-sm">
           <!-- Previous Post -->
-          <div class="flex-1">
+          <div class="flex-1 min-w-0">
             {previousPost ? (
-              <a href={`/articles/${previousPost.slug}/`} class="inline-flex items-center text-secondary hover:text-accent transition-colors group">
-                <svg class="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <a href={`/articles/${previousPost.slug}/`} class="flex items-center max-w-full text-secondary transition-colors group">
+                <svg class="w-4 h-4 mr-2 shrink-0 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
                 </svg>
-                <span class="truncate max-w-[200px]">{previousPost.data.title}</span>
+                <span class="min-w-0 truncate sm:max-w-[200px]">{previousPost.data.title}</span>
               </a>
             ) : (
               <div></div>
@@ -250,18 +233,18 @@ const relatedPosts = frontmatter?.category
           </div>
           
           <!-- Center - Articles Link -->
-          <div class="flex-shrink-0 mx-4">
-            <a href="/articles/" class="text-secondary hover:text-accent transition-colors font-medium">
+          <div class="flex-shrink-0 mx-3 sm:mx-4">
+            <a href="/articles/" class="text-secondary transition-colors font-medium whitespace-nowrap">
               All Articles
             </a>
           </div>
           
           <!-- Next Post -->
-          <div class="flex-1 text-right">
+          <div class="flex-1 min-w-0 flex justify-end">
             {nextPost ? (
-              <a href={`/articles/${nextPost.slug}/`} class="inline-flex items-center text-secondary hover:text-accent transition-colors group">
-                <span class="truncate max-w-[200px]">{nextPost.data.title}</span>
-                <svg class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <a href={`/articles/${nextPost.slug}/`} class="flex items-center max-w-full text-secondary transition-colors group">
+                <span class="min-w-0 truncate sm:max-w-[200px]">{nextPost.data.title}</span>
+                <svg class="w-4 h-4 ml-2 shrink-0 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
                 </svg>
               </a>

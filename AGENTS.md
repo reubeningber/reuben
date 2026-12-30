@@ -33,17 +33,23 @@ src/
     BaseLayout.astro    # Root HTML shell — <head>, analytics, OG tags, structured data
     PostLayout.astro    # Wraps BaseLayout for article pages; handles image display, post nav
   components/
-    Header.astro        # Site nav (START HERE, ARTICLES, FIELD NOTES, PHOTOS, CONTACT)
+    Header.astro        # Site nav (START HERE, WORK, ARTICLES, FIELD NOTES, PHOTOS, CONTACT)
+    OpenToWorkBanner.astro # Orange strip above the header on every page: OPEN TO WORK (expands to the same message as the /work/ box) | Resume | Email Me | LinkedIn, all from src/data/work.ts; remove from BaseLayout once Reuben takes a new role
     Footer.astro        # Footer
-    PostList.astro      # Renders post cards (top 4) + list (remaining); used on homepage and /articles/
+    PostList.astro      # Renders the newest posts as PostCard image cards, then the rest as PostRow items; used on /articles/
+    PostCard.astro      # One post as a card: lead image, "date in Category", title, two-line summary
+    PostRow.astro       # One post in a list: title, subtitle or excerpt, "date in Category", optional thumbnail
+    SelectedWorkList.astro  # Selected work as a list (name, bold result line, paragraph); /work/ shows all, the homepage the top 3
     Breadcrumbs.astro   # Breadcrumb nav component
     ReadingCover.astro  # Book cover card for /reading — hover-reveals a genre badge (top-left) and a 5-star rating row (bottom); data-title/data-author/data-audio/data-rating/data-genre attrs drive client-side filtering
   pages/
-    index.astro                         # Homepage — hero image + bio + PostList (limit 4)
+    index.astro                         # Homepage — statement with portrait, top 3 selected work, 3 Building with AI posts as PostCard cards, a swipeable scroll-snap row on phones and three across from md up (homepageAiPosts in series.ts), a short bio with 3 of his photos (each linking to its photos.reubeningber.com page), recent field notes
     articles/index.astro                # All articles — full PostList
     articles/[...slug].astro            # Individual post pages
     articles/category/[category].astro  # Category archive pages
     contact.astro
+    work.astro                          # Job-search page: pitch, roles wanted, selected work (#selected-work, via SelectedWorkList.astro), resume and contact links; share image is public/og/work.png
+    resume.astro                        # HTML resume (no phone number); print-friendly, since header, footer and banner are print:hidden. The downloadable PDF, public/reuben-ingber-resume.pdf, is built from this page by scripts/make-resume-pdf.sh: rerun it and commit the PDF whenever work.ts or this page changes
     start-here.astro
     identity-statement.astro
     parenting.astro                     # Pillar page — see "Series (pillar pages)" below
@@ -51,6 +57,8 @@ src/
     reading.astro                       # Tabbed year-by-year book log (2026 down to 2020, plus a trailing "2019…" tab for older/undated reads) — covers link out to Amazon; search by title/author and a "Filters" popover (icon-only on mobile, audiobooks toggle + exact-star-rating picker + genre dropdown) all span every year, switching to a cross-year results grid; selecting a year tab clears all filters and returns to plain browsing
     rss.xml.js                          # RSS feed
     sitemap.xml.js                      # Sitemap — the only one; @astrojs/sitemap was removed because it listed draft posts
+  data/
+    work.ts              # Content for /work/, /resume/ and the homepage (pitch, selected work with a bold result line each, experience, skills); edit here, not in the pages
   utils/
     icons.ts             # Shared inline-SVG star path constants (STAR_FILLED/STAR_EMPTY), used by ReadingCover.astro and reading.astro
   styles/
@@ -157,8 +165,11 @@ Post content here.
 ## Layout & Styling Notes
 
 - All pages inherit `BaseLayout.astro` — do not add analytics, OG tags, or structured data elsewhere
-- The accent color is orange (`text-accent` = `#c2410c`, i.e. orange-700 — darkened from orange-600 to pass WCAG AA contrast on white); primary text is dark (`text-primary`)
-- All heading text is rendered `toUpperCase()` via JS in templates — write titles in normal case in Markdown
+- Palette (tokens in `tailwind.config.cjs`, CSS variables in `global.css`): ink `primary` #1d2433 for text, headlines and links; graphite `secondary` #5b6472 for dates and captions; `rule` #e2e5ea for lines between list items; signal orange `accent` #c2410c for the Open to Work banner and the one main button on a page; light orange `highlight` #fdba74 for the marker under a hovered link (the text stays ink), text selection and marker highlights. Don't use orange for decoration.
+- Type: Newsreader (`font-serif`) for headlines and article text, Hanken Grotesk (`font-sans`, the default) for the interface. Both load from Google Fonts in `BaseLayout.astro`. Article text is 19px with a 1.6 line height and about 70 characters per line (`.prose` in `global.css`).
+- Headings are sentence case, written as-is (no `toUpperCase()`, no `uppercase`/`tracking-*` classes). The one exception is OPEN TO WORK in the banner. No arrows on link text, and no middle dots in meta lines.
+- Inline links use the `link` class (ink, underlined). Lists of posts use `PostRow.astro` (title, subtitle or excerpt, "date in Category", optional thumbnail). The two newest posts and the topics on `/articles/` are cards (`PostCard.astro`), with a thin border and no shadow. Dates use `formatPostDate()` from `src/utils/content.ts`.
+- Keyboard focus is a visible ink outline everywhere (`:focus-visible` in `global.css`); motion respects `prefers-reduced-motion`.
 - The Rock Salt font (Google Fonts) is used only for the site logo/name in `Header.astro`
 - Tailwind prose classes style Markdown body content in `PostLayout.astro`
 
@@ -177,6 +188,7 @@ Both are left out of Netlify deploy previews (`PUBLIC_DISABLE_ANALYTICS`).
 | `PUBLIC_CLOUDINARY_CLOUD_NAME` | Cloudinary cloud name for image URLs |
 | `SHOW_DRAFTS` | Set to `"true"` in dev to preview draft posts |
 | `PUBLIC_DISABLE_ANALYTICS` | `"true"` leaves out GA4 and Cloudflare Web Analytics. Set in `netlify.toml` so deploy previews don't count as visits; unset in production |
+| `PUBLIC_NOINDEX` | `"true"` adds `<meta name="robots" content="noindex, nofollow">`. Set in `netlify.toml` so deploy previews stay out of search results; never set it in production |
 | `CLOUDINARY_API_KEY` / `CLOUDINARY_API_SECRET` | Signed Cloudinary uploads (repo secrets); only used by `scripts/update-reading.mjs`, not the site build |
 | `ANTHROPIC_API_KEY` | Optional. Used by `scripts/lib/genre.mjs` to classify new books' genre; falls back to a weaker Open Library keyword heuristic when unset. Not used by the site build |
 
@@ -184,6 +196,7 @@ Both are left out of Netlify deploy previews (`PUBLIC_DISABLE_ANALYTICS`).
 
 Defined in `Header.astro`:
 - START HERE → `/start-here/`
+- WORK → `/work/`
 - ARTICLES → `/articles/`
 - FIELD NOTES → `/field-notes/`
 - PHOTOS → `https://photos.reubeningber.com` (external)
@@ -199,7 +212,7 @@ Defined in `Header.astro`:
 
 ## Series (pillar pages)
 
-`/parenting/` and `/adhd-and-motivation/` are hand-curated hub pages that group related posts into sections. The groupings, intro copy and section headings live in `src/data/series.ts`. Post titles and summaries come from each post's frontmatter (`subTitle`, then `description`, then an excerpt), and `SeriesLayout.astro` renders the page with `CollectionPage`/`ItemList` schema. Any post listed in a series gets a "This post is part of …" link at the end (`PostLayout.astro`), and every series gets a card in the "Start with a topic" strip on `/articles/`, between the two latest-post cards and the rest of the list (`src/pages/articles/index.astro`, passed into `PostList`'s `after-recent` slot and built from the `series` array, so new series appear there automatically). Series pages are added to `sitemap.xml` automatically.
+`/building-with-ai/`, `/parenting/` and `/adhd-and-motivation/` are hand-curated hub pages that group related posts into sections. The groupings, intro copy and section headings live in `src/data/series.ts`. Post titles and summaries come from each post's frontmatter (`subTitle`, then `description`, then an excerpt), and `SeriesLayout.astro` renders the page with `CollectionPage`/`ItemList` schema. Any post listed in a series gets a "This post is part of …" link at the end (`PostLayout.astro`), and every series gets a card in the "Start with a topic" grid on `/articles/`, between the two latest-post cards and the rest of the list (`src/pages/articles/index.astro`, passed into `PostList`'s `after-recent` slot and built from the `series` array, so new series appear there automatically). Series pages are added to `sitemap.xml` automatically.
 
 - **Adding a post to a series:** add its filename (without `.md`) to the right section in `src/data/series.ts`.
 - **Adding a new series:** add an entry to `series`, then create `src/pages/{slug}.astro` (copy `parenting.astro`).

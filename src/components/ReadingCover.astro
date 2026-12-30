@@ -44,7 +44,7 @@ const coverUrl = readingCoverUrl(cloudName, book.cover);
     class="cover-img w-full h-auto rounded shadow-sm bg-gray-100 aspect-[2/3] object-cover group-hover:opacity-80 transition-opacity"
   />
   {book.genre && (
-    <div class="absolute left-1.5 top-1.5 max-w-[calc(100%-0.75rem)] truncate rounded-full bg-black/75 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-white opacity-0 transition-opacity group-hover:opacity-100">
+    <div class="absolute left-1.5 top-1.5 max-w-[calc(100%-0.75rem)] truncate rounded-full bg-black/75 px-1.5 py-0.5 text-[9px] font-semibold text-white opacity-0 transition-opacity group-hover:opacity-100">
       {book.genre}
     </div>
   )}
@@ -64,7 +64,7 @@ const coverUrl = readingCoverUrl(cloudName, book.cover);
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 24 24"
           fill="currentColor"
-          class:list={["h-3 w-3", n <= book.rating! ? "text-accent" : "text-white/40"]}
+          class:list={["h-3 w-3", n <= book.rating! ? "text-white" : "text-white/40"]}
           set:html={n <= book.rating! ? STAR_FILLED : STAR_EMPTY}
         />
       ))}

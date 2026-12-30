@@ -1,7 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getImageConfig } from '../../utils/cloudinary';
+import { getImageConfig, getOgImageUrl } from '../../utils/cloudinary';
+import { createExcerpt } from '../../utils/content';
 import FieldNoteSlideshow from '../../components/FieldNoteSlideshow.astro';
 import FieldNoteVideo from '../../components/FieldNoteVideo.astro';
 
@@ -18,6 +19,8 @@ const { Content } = await render(entry);
 
 const cloudName = import.meta.env.PUBLIC_CLOUDINARY_CLOUD_NAME;
 const imgConfig = getImageConfig(image, cloudName, [400, 600, 800]);
+const shareImage = image || images?.[0];
+const ogImage = shareImage ? getOgImageUrl(shareImage, cloudName) : undefined;
 
 function formatDate(date: Date) {
   return new Intl.DateTimeFormat('en-US', {
@@ -27,24 +30,26 @@ function formatDate(date: Date) {
     day: 'numeric',
   }).format(date);
 }
+const excerpt = entry.body ? createExcerpt(entry.body, 155) : '';
+const metaDescription = excerpt || `${title}: a field note by Reuben Ingber, ${formatDate(pubDate)}.`;
 ---
 
-<BaseLayout title={`${title} — Field Notes — Reuben Ingber`} description={title}>
+<BaseLayout title={`${title} — Field Notes — Reuben Ingber`} description={metaDescription} ogImage={ogImage}>
   <div class="max-w-2xl mx-auto px-4">
 
     <div class="mb-8 mt-4">
-      <a href="/field-notes/" class="inline-flex items-center gap-1 text-sm text-gray-400 hover:text-orange-600 transition-colors no-underline">
+      <a href="/field-notes/" class="inline-flex items-center gap-1 text-sm text-gray-400 transition-colors no-underline">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M10.828 12l4.95 4.95-1.414 1.414L8 12l6.364-6.364 1.414 1.414z"/></svg>
         Field Notes
       </a>
     </div>
 
     <article>
-      <div class="text-xs text-gray-400 font-medium mb-3 tracking-wide uppercase">
+      <div class="text-xs text-gray-400 font-medium mb-3">
         <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
         <span class="mx-2 text-gray-200">·</span>
         <span class={
-          type === 'link' ? 'text-orange-500' :
+          type === 'link' ? 'text-secondary' :
           type === 'image' ? 'text-blue-400' :
           type === 'slideshow' ? 'text-blue-400' :
           type === 'video' ? 'text-blue-400' :
@@ -52,19 +57,19 @@ function formatDate(date: Date) {
         }>{type}</span>
       </div>
 
-      <h1 class="text-2xl font-bold text-primary tracking-wide mb-5 leading-snug">
+      <h1 class="text-2xl font-bold text-primary mb-5 leading-snug">
         {type === 'link' && url ? (
           <a
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            class="hover:text-orange-600 transition-colors no-underline"
+            class="transition-colors no-underline"
           >
-            {title.toUpperCase()}
-            <span class="inline-block ml-1 text-orange-400 text-sm font-normal">↗</span>
+            {title}
+            <span class="inline-block ml-1 text-secondary text-sm font-normal">↗</span>
           </a>
         ) : (
-          <span>{title.toUpperCase()}</span>
+          <span>{title}</span>
         )}
       </h1>
 

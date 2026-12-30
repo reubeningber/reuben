@@ -24,12 +24,14 @@ export async function GET() {
   const staticPages = [
     '/',
     '/start-here/',
+    '/work/',
+    '/resume/',
     '/articles/',
     '/contact/',
     '/friends/',
     '/now/',
     '/reading/',
-    '/uses/',
+    // '/uses/' is left out until the page is updated (it's also hidden from the footer).
     '/colophon/',
     '/changelog/',
     '/identity-statement/',

@@ -46,6 +46,7 @@ src/
 │   ├── changelog.astro             # Changelog page (hand-maintained log of site changes)
 │   ├── identity-statement.astro    # Identity statement page
 │   ├── parenting.astro             # Pillar page (series defined in src/data/series.ts)
+│   ├── building-with-ai.astro      # Pillar page for posts about building with AI
 │   ├── adhd-and-motivation.astro   # Pillar page
 │   ├── rss.xml.js                  # RSS feed
 │   ├── sitemap.xml.js              # Sitemap (sole source; no @astrojs/sitemap)

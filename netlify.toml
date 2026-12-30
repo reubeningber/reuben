@@ -15,3 +15,12 @@
   PUBLIC_CLOUDINARY_CLOUD_NAME = "dt3vcpkj6"
   # Keep preview visits out of Google Analytics and Cloudflare Web Analytics.
   PUBLIC_DISABLE_ANALYTICS = "true"
+  # Keep previews out of search results (adds a robots noindex meta tag).
+  PUBLIC_NOINDEX = "true"
+
+# Belt and braces: Netlify only serves previews for this site, so tell
+# crawlers not to index anything it serves.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

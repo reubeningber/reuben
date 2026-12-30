@@ -7,7 +7,7 @@ import { test, expect } from '@playwright/test';
 
 test('reading page loads with year tabs and a default panel', async ({ page }) => {
   await page.goto('/reading/');
-  await expect(page.getByRole('heading', { level: 1, name: 'READING', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Reading', exact: true })).toBeVisible();
 
   const tabs = page.locator('.year-tab');
   await expect(tabs.first()).toBeVisible();

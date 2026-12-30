@@ -40,3 +40,11 @@ describe('slugifyCategory', () => {
     expect(slugifyCategory('ADHD')).toBe('adhd');
   });
 });
+
+describe('formatPostDate', () => {
+  it('formats a frontmatter date in words without shifting the day', async () => {
+    const { formatPostDate } = await import('../../src/utils/content');
+    expect(formatPostDate(new Date('2026-11-04'))).toBe('Nov 4, 2026');
+    expect(formatPostDate('2026-01-01')).toBe('Jan 1, 2026');
+  });
+});

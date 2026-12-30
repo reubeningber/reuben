@@ -74,18 +74,18 @@ function unsplashUrl(imageUrl: string, width: number): string {
 }
 
 export function getOgImageUrl(imageUrl: string | null | undefined, cloudName: string): string {
-  const fallback = makeUrl(cloudName, 'web_assets/reuben_ingber_october_2025.jpg', 'f_auto,w_1200,h_630,c_fill,g_face');
+  const fallback = makeUrl(cloudName, 'web_assets/reuben_ingber_october_2025.jpg', 'f_jpg,q_auto,w_1200,h_630,c_fill,g_face');
 
   if (!imageUrl) return fallback;
 
   if (imageUrl.includes('res.cloudinary.com')) {
     const path = extractCloudinaryPath(imageUrl);
     if (!path) return fallback;
-    return makeUrl(cloudName, path, 'f_auto,w_1200,h_630,c_fill');
+    return makeUrl(cloudName, path, 'f_jpg,q_auto,w_1200,h_630,c_fill');
   }
 
   if (imageUrl.startsWith('web_assets/')) {
-    return makeUrl(cloudName, imageUrl, 'f_auto,w_1200,h_630,c_fill');
+    return makeUrl(cloudName, imageUrl, 'f_jpg,q_auto,w_1200,h_630,c_fill');
   }
 
   if (imageUrl.startsWith('assets/images/') || imageUrl.startsWith('/assets/images/')) {
