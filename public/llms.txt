@@ -4,8 +4,8 @@
 > Father of two in Queens, NY. Writes about engineering, building with AI, parenting, ADHD, books, and life.
 
 ## About
-Reuben Ingber has 13 years of experience building software for people who aren't engineers: newsroom editors, agency clients and, before that, a legislative team.
-He spent nearly 12 years at Business Insider, as a software engineer and then an Engineering Manager. Recent work includes an AI newsletter drafting tool used by about 12 editors and a reader Q&A feature tested with evals.
+Reuben Ingber has more than 13 years of experience building software for people who aren't engineers: newsroom editors, agency clients and, before that, a legislative team.
+He spent nearly 12 years at Business Insider, as a software engineer and then an Engineering Manager. Recent work includes an AI newsletter drafting tool used by 12 editors and a reader Q&A feature tested with evals.
 He also builds personal AI agents with Claude, such as an outfit-planning assistant and a scheduled weekly family briefing.
 
 ## Work and resume
