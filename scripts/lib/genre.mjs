@@ -153,9 +153,10 @@ async function classifyWithClaude({ title, author }) {
       ],
     }),
   });
+  // A key that's set but doesn't work should fail the sync, not quietly fall
+  // back: books added without a genre are never looked up again.
   if (!res.ok) {
-    console.warn(`  Claude genre lookup failed (${res.status}) for "${title}", falling back to Open Library heuristic`);
-    return undefined;
+    throw new Error(`Claude genre lookup failed (${res.status}) for "${title}"`);
   }
   const data = await res.json();
   const answer = data.content?.[0]?.text?.trim();
