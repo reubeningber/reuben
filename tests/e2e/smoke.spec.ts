@@ -62,3 +62,18 @@ test('sitemap.xml is valid XML with expected static routes', async ({ request })
   expect(xml).toContain('<loc>https://reubeningber.com/articles/</loc>');
   expect(xml).toContain('<loc>https://reubeningber.com/field-notes/</loc>');
 });
+
+test('the open-to-work banner links to the work page, resume and sample work', async ({ page }) => {
+  await page.goto('/');
+  const banner = page.getByRole('navigation', { name: 'Open to work' });
+  await expect(banner.locator('a[href="/work/"]')).toBeVisible();
+  await expect(banner.locator('a[href="/resume/"]')).toBeVisible();
+  await expect(banner.locator('a[href="/work/#selected-work"]')).toBeVisible();
+});
+
+test('the work and resume pages render', async ({ page }) => {
+  await page.goto('/work/');
+  await expect(page.locator('#selected-work')).toBeVisible();
+  await page.goto('/resume/');
+  await expect(page.locator('h1')).toBeVisible();
+});

@@ -1,0 +1,21 @@
+---
+// Site-wide strip above the header while Reuben is job hunting.
+// Remove it from BaseLayout.astro once he's taken a new role.
+const links = [
+  { href: "/work/", label: "Open to Work" },
+  { href: "/resume/", label: "Resume" },
+  { href: "/work/#selected-work", label: "Sample Work" },
+];
+---
+<nav aria-label="Open to work" class="bg-accent text-white print:hidden">
+  <ul class="flex flex-wrap items-center justify-center gap-x-2 px-4 py-1.5 text-xs sm:text-sm font-semibold tracking-wide">
+    {links.map((link, i) => (
+      <li class="flex items-center gap-x-2">
+        {i > 0 && <span aria-hidden="true" class="opacity-70">|</span>}
+        <a href={link.href} class="text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2">
+          {link.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

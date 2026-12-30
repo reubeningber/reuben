@@ -24,6 +24,8 @@ export async function GET() {
   const staticPages = [
     '/',
     '/start-here/',
+    '/work/',
+    '/resume/',
     '/articles/',
     '/contact/',
     '/friends/',
