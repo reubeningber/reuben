@@ -18,6 +18,18 @@ Both workflows use the same build-and-deploy shape (`actions/upload-pages-artifa
 
 The scheduled workflow doesn't have an equivalent gate: nothing runs `Test` on a schedule, so there's nothing for it to wait on. It just builds and deploys directly, same as before.
 
+## Deploy previews on Netlify
+
+Every pull request gets its own preview URL from Netlify, so a change can be checked on a real URL (including from a phone) before it merges. This is configured in `netlify.toml` at the repo root:
+
+- **Only previews are built.** The `ignore` command skips Netlify's production context (pushes to `main`), so Netlify never serves reubeningber.com and GitHub Pages stays the only production host. DNS doesn't change.
+- **Build settings** are `npm run build` into `dist/`, with Node from `.nvmrc` (Netlify reads it, so bumping Node there covers previews too).
+- **`PUBLIC_CLOUDINARY_CLOUD_NAME`** is set in `netlify.toml` itself rather than in the Netlify UI. It isn't a secret: the cloud name is in every image URL on the site.
+- **Analytics are off** in previews (`PUBLIC_DISABLE_ANALYTICS = "true"`), so preview visits don't show up in GA4 or Cloudflare Web Analytics.
+- **Search engines:** Netlify sends `X-Robots-Tag: noindex` on deploy previews, and every page's canonical URL points at reubeningber.com, so previews don't compete with the real site.
+
+The Netlify site is connected to this repo through Netlify's GitHub app. Netlify posts the preview link on each PR (as a comment and a check), and updates it on every push to the PR branch. Previews are built for PRs against `main`.
+
 ## Custom domain
 
 `public/CNAME` pins the custom domain so GitHub Pages doesn't reset it to the `github.io` URL on each deploy — both workflows pick it up automatically as part of `dist/` since it lives in `public/`. DNS records for `reubeningber.com` point directly at GitHub Pages' IPs — see [dns-and-cloudflare.md](./dns-and-cloudflare.md).

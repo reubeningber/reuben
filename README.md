@@ -222,6 +222,10 @@ Quick steps:
 
 The included workflow (`.github/workflows/deploy.yml`) automatically builds and deploys on every push to `main`.
 
+### Deploy previews (Netlify)
+
+Every pull request also gets a preview URL from Netlify, configured in `netlify.toml`. Netlify only builds previews; production stays on GitHub Pages. See [docs/deployment.md](./docs/deployment.md#deploy-previews-on-netlify).
+
 ### Manual Build
 
 ```bash
