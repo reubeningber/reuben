@@ -1,10 +1,11 @@
 ---
 // A post as a card: lead image on top, then "date in Category", title and a
-// two-line summary. Used for the newest posts on /articles.
+// two-line summary. Used for the newest posts on /articles and the AI posts on the homepage.
 import { getImageConfig } from '../utils/cloudinary';
 import { createExcerpt, formatPostDate, slugifyCategory } from '../utils/content';
 
-const { post } = Astro.props;
+const { post, compact = false } = Astro.props;
+// compact: smaller image and title, for a row of three (homepage).
 const cloudName = import.meta.env.PUBLIC_CLOUDINARY_CLOUD_NAME;
 const image = getImageConfig(post.data.image, cloudName, [400, 600, 800]);
 const href = `/articles/${post.slug}/`;
@@ -16,22 +17,22 @@ const summary = post.data.subTitle || createExcerpt(post.body);
       <img
         src={image.mainUrl}
         srcset={image.srcset}
-        sizes="(min-width: 768px) 420px, calc(100vw - 3rem)"
+        sizes={compact ? "(min-width: 768px) 280px, calc(100vw - 3rem)" : "(min-width: 768px) 420px, calc(100vw - 3rem)"}
         alt=""
-        class="w-full h-44 md:h-52 object-cover bg-gray-100"
+        class={`w-full object-cover bg-gray-100 ${compact ? "h-44 md:h-36" : "h-44 md:h-52"}`}
         loading="lazy"
         decoding="async"
       />
     </a>
   )}
-  <div class="p-5 md:p-6">
+  <div class={compact ? "p-5" : "p-5 md:p-6"}>
     <p class="text-sm text-secondary">
       <time datetime={post.data.pubDate.toISOString()}>{formatPostDate(post.data.pubDate)}</time>
       {post.data.category && (
         <> in <a href={`/articles/category/${slugifyCategory(post.data.category)}/`} class="link">{post.data.category}</a></>
       )}
     </p>
-    <h3 class="mt-2 font-serif text-xl md:text-2xl font-semibold leading-snug text-primary">
+    <h3 class={`mt-2 font-serif font-semibold leading-snug text-primary ${compact ? "text-xl" : "text-xl md:text-2xl"}`}>
       <a href={href}>{post.data.title}</a>
     </h3>
     {summary && <p class="mt-2 text-secondary leading-relaxed line-clamp-2">{summary}</p>}

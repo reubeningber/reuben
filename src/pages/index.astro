@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/BaseLayout.astro";
-import PostRow from "../components/PostRow.astro";
+import PostCard from "../components/PostCard.astro";
 import SelectedWorkList from "../components/SelectedWorkList.astro";
 import { getCollection } from 'astro:content';
 import { isPublished } from '../utils/publish';
@@ -105,9 +105,9 @@ const photoUrl = (id, w) => `https://res.cloudinary.com/${cloudName}/image/uploa
 
   {aiPosts.length > 0 && (
     <section aria-labelledby="ai-heading" class="mb-20">
-      <h2 id="ai-heading" class="text-3xl mb-2">Building with AI</h2>
-      <div class="border-t border-rule">
-        {aiPosts.map(p => <PostRow post={p} />)}
+      <h2 id="ai-heading" class="text-3xl mb-4">Building with AI</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {aiPosts.map(p => <PostCard post={p} compact />)}
       </div>
       <p class="mt-6"><a href="/building-with-ai/" class="link font-semibold">All posts on building with AI</a></p>
     </section>
