@@ -3,6 +3,7 @@ const { isHomepage = false } = Astro.props;
 
 const nav = [
   { href: '/start-here/', label: 'START HERE' },
+  { href: '/work/', label: 'WORK' },
   { href: '/articles/', label: 'ARTICLES' },
   { href: '/field-notes/', label: 'FIELD NOTES' },
   { href: 'https://photos.reubeningber.com', label: 'PHOTOS', external: true },
@@ -16,7 +17,7 @@ function isActive(href: string, external?: boolean) {
 }
 ---
 
-<header class="bg-white border-b border-gray-200 relative z-40">
+<header class="bg-white border-b border-gray-200 relative z-40 print:hidden">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="flex h-16 sm:h-24 items-center justify-between">
 
@@ -131,7 +132,7 @@ function isActive(href: string, external?: boolean) {
     <div>
       <p class="text-xs font-bold tracking-widest text-secondary uppercase mb-2">Reuben Ingber</p>
       <p class="text-sm text-gray-500 leading-relaxed">
-        Father of two in Queens, NY, runner, and photo-taker. Engineering Manager at Business Insider.
+        Father of two in Queens, NY, runner, and photo-taker. Engineering leader, most recently at Business Insider, and open to new roles.
       </p>
     </div>
     <div>

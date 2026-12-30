@@ -1,0 +1,88 @@
+---
+import Base from "../layouts/BaseLayout.astro";
+import { pitch, selectedWork, experience, skills, education } from "../data/work";
+
+const description =
+  "Resume of Reuben Ingber, a hands-on engineering leader with more than 13 years building software for newsroom editors, agency clients and a legislative team, including AI tools with evals.";
+const contact = [
+  { href: "mailto:hello@reubeningber.com", label: "hello@reubeningber.com" },
+  { href: "https://reubeningber.com/work/", label: "reubeningber.com" },
+  { href: "https://linkedin.com/in/reubeningber", label: "LinkedIn" },
+  { href: "https://github.com/reubeningber", label: "GitHub" },
+];
+---
+<Base title="Resume: Reuben Ingber, Engineering Leader" description={description}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://reubeningber.com/resume/#webpage",
+    "url": "https://reubeningber.com/resume/",
+    "name": "Resume: Reuben Ingber",
+    "isPartOf": { "@id": "https://reubeningber.com/#website" },
+    "about": { "@id": "https://reubeningber.com/#person" },
+    "description": description,
+    "inLanguage": "en-US"
+  })}></script>
+  <article class="max-w-3xl text-gray-800">
+    <header class="mb-8">
+      <h1 class="text-4xl font-bold mb-2 text-primary tracking-wide">REUBEN INGBER</h1>
+      <p class="text-secondary">
+        Queens, NY
+        {contact.map((c) => (
+          <> · <a href={c.href} class="text-accent hover:underline">{c.label}</a></>
+        ))}
+      </p>
+    </header>
+
+    <p class="text-lg leading-relaxed mb-10">{pitch}</p>
+
+    <section aria-labelledby="resume-work" class="mb-10">
+      <h2 id="resume-work" class="text-2xl font-bold mb-4 text-primary tracking-wide border-b border-gray-200 pb-2">SELECTED WORK</h2>
+      <ul class="space-y-4 list-disc pl-5">
+        {selectedWork.map((item) => (
+          <li class="leading-relaxed">
+            <strong class="text-primary">{item.title} ({item.context}).</strong> {item.description}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="resume-experience" class="mb-10">
+      <h2 id="resume-experience" class="text-2xl font-bold mb-4 text-primary tracking-wide border-b border-gray-200 pb-2">EXPERIENCE</h2>
+      <div class="space-y-8">
+        {experience.map((job) => (
+          <div>
+            <h3 class="text-xl font-bold text-primary">{job.name}, {job.location}</h3>
+            <p class="text-sm text-secondary mb-3">{job.dates}</p>
+            {job.roles.map((role) => (
+              <div class="mb-4">
+                <p class="font-semibold">{role.title}{role.dates && <span class="font-normal text-secondary"> · {role.dates}</span>}</p>
+                <ul class="list-disc pl-5 space-y-1 mt-1">
+                  {role.bullets.map((b) => <li class="leading-relaxed">{b}</li>)}
+                </ul>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section aria-labelledby="resume-skills" class="mb-10">
+      <h2 id="resume-skills" class="text-2xl font-bold mb-4 text-primary tracking-wide border-b border-gray-200 pb-2">SKILLS</h2>
+      <ul class="space-y-2">
+        {skills.map((s) => (
+          <li class="leading-relaxed"><strong class="text-primary">{s.label}:</strong> {s.items}</li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="resume-education">
+      <h2 id="resume-education" class="text-2xl font-bold mb-4 text-primary tracking-wide border-b border-gray-200 pb-2">EDUCATION</h2>
+      <ul class="space-y-2">
+        {education.map((e) => (
+          <li class="leading-relaxed"><strong class="text-primary">{e.school}:</strong> {e.detail}</li>
+        ))}
+      </ul>
+    </section>
+  </article>
+</Base>
