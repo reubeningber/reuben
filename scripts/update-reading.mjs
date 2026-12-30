@@ -267,12 +267,15 @@ async function main() {
   if (process.env.GITHUB_OUTPUT) {
     const count = added.length + (currentlyReading.changed ? 1 : 0);
     writeFileSync(process.env.GITHUB_OUTPUT, `count=${count}\n`, { flag: "a" });
-    const body = summary.replace(/%/g, "%25").replace(/\n/g, "%0A").replace(/\r/g, "%0D");
-    writeFileSync(process.env.GITHUB_OUTPUT, `summary=${body}\n`, { flag: "a" });
+    // Multiline outputs need a delimiter that can't appear in the value.
+    const eof = `EOF_${randomBytes(8).toString("hex")}`;
+    writeFileSync(process.env.GITHUB_OUTPUT, `summary<<${eof}\n${summary}\n${eof}\n`, { flag: "a" });
   }
 }
 
 main().catch((err) => {
   console.error(err);
+  // Puts the reason on the run's summary page, not just in the log.
+  if (process.env.GITHUB_ACTIONS) console.log(`::error title=Reading sync failed::${err.message}`);
   process.exit(1);
 });
