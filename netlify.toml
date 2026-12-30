@@ -1,0 +1,17 @@
+# Netlify is used only for deploy previews: every pull request gets its own
+# preview URL, so changes can be checked (from a phone, too) before they merge.
+# Production stays on GitHub Pages via .github/workflows/deploy.yml, so
+# production builds on Netlify are skipped. See docs/deployment.md.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+  # Netlify runs this before each build: exit 0 skips the build, exit 1 runs it.
+  # Skip production (main) builds; build PR previews and anything else.
+  ignore = 'if [ "$CONTEXT" = "production" ]; then exit 0; else exit 1; fi'
+
+[build.environment]
+  # Not a secret: the cloud name ships in every image URL on the site.
+  PUBLIC_CLOUDINARY_CLOUD_NAME = "dt3vcpkj6"
+  # Keep preview visits out of Google Analytics and Cloudflare Web Analytics.
+  PUBLIC_DISABLE_ANALYTICS = "true"

@@ -13,6 +13,8 @@ const {
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+// Set in netlify.toml so deploy previews don't count as visits.
+const analyticsEnabled = import.meta.env.PUBLIC_DISABLE_ANALYTICS !== "true";
 const rockSaltUrl = "https://fonts.googleapis.com/css2?family=Rock+Salt&display=swap&text=Reuben%20Ingber";
 ---
 <html lang="en">
@@ -45,16 +47,20 @@ const rockSaltUrl = "https://fonts.googleapis.com/css2?family=Rock+Salt&display=
     <link rel="manifest" href="/site.webmanifest" />
     
     <title>{title}</title>
-    <CloudflareAnalytics />
+    {analyticsEnabled && (
+      <>
+        <CloudflareAnalytics />
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-8DBW26ND7K"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-8DBW26ND7K');
-    </script>
+        <!-- Google tag (gtag.js) -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-8DBW26ND7K"></script>
+        <script>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-8DBW26ND7K');
+        </script>
+      </>
+    )}
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />

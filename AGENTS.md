@@ -1,6 +1,6 @@
 # reubeningber.com — AI Agent Guide
 
-Personal blog and portfolio site for Reuben Ingber. Built with Astro 5, Tailwind CSS, and deployed to GitHub Pages via GitHub Actions (DNS hosted on Cloudflare).
+Personal blog and portfolio site for Reuben Ingber. Built with Astro 5, Tailwind CSS, and deployed to GitHub Pages via GitHub Actions (DNS hosted on Cloudflare). Pull requests get Netlify deploy previews (`netlify.toml`); Netlify never serves production.
 
 ## Tech Stack
 
@@ -168,12 +168,15 @@ Two analytics tools run in parallel via `BaseLayout.astro`:
 - **Google Analytics (GA4)**: hardcoded tag `G-8DBW26ND7K`, always active in production
 - **Cloudflare Web Analytics**: privacy-first, hardcoded beacon token in `CloudflareAnalytics.astro`, always active in production
 
+Both are left out of Netlify deploy previews (`PUBLIC_DISABLE_ANALYTICS`).
+
 ## Environment Variables
 
 | Variable | Purpose |
 |---|---|
 | `PUBLIC_CLOUDINARY_CLOUD_NAME` | Cloudinary cloud name for image URLs |
 | `SHOW_DRAFTS` | Set to `"true"` in dev to preview draft posts |
+| `PUBLIC_DISABLE_ANALYTICS` | `"true"` leaves out GA4 and Cloudflare Web Analytics. Set in `netlify.toml` so deploy previews don't count as visits; unset in production |
 | `CLOUDINARY_API_KEY` / `CLOUDINARY_API_SECRET` | Signed Cloudinary uploads (repo secrets); only used by `scripts/update-reading.mjs`, not the site build |
 | `ANTHROPIC_API_KEY` | Optional. Used by `scripts/lib/genre.mjs` to classify new books' genre; falls back to a weaker Open Library keyword heuristic when unset. Not used by the site build |
 
