@@ -2,12 +2,13 @@
 import { getCollection } from 'astro:content';
 import { isPublished } from '../utils/publish';
 import PostRow from './PostRow.astro';
+import PostCard from './PostCard.astro';
 
-// featured: how many of the newest posts show their lead image.
+// featured: how many of the newest posts show as image cards before the list.
 // recentHeading / moreHeading are optional headings (used on /articles;
 // the homepage supplies its own heading).
 const { limit, featured = 4, recentHeading, moreHeading } = Astro.props;
-const sectionHeadingClass = "font-serif text-2xl font-semibold text-primary mb-2";
+const sectionHeadingClass = "font-serif text-2xl font-semibold text-primary mb-4";
 
 const allPosts = (await getCollection('posts'))
   .filter(p => isPublished(p.data.pubDate, p.data.draft))
@@ -17,8 +18,8 @@ const posts = limit ? allPosts.slice(0, limit) : allPosts;
 <div class="space-y-12">
   <section aria-labelledby={recentHeading ? 'recent-heading' : undefined}>
     {recentHeading && <h2 id="recent-heading" class={sectionHeadingClass}>{recentHeading}</h2>}
-    <div>
-      {posts.slice(0, featured).map((p) => <PostRow post={p} showImage excerpt />)}
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {posts.slice(0, featured).map((p) => <PostCard post={p} />)}
     </div>
   </section>
 
@@ -28,7 +29,7 @@ const posts = limit ? allPosts.slice(0, limit) : allPosts;
   {posts.length > featured && (
     <section aria-labelledby={moreHeading ? 'more-heading' : undefined}>
       {moreHeading && <h2 id="more-heading" class={sectionHeadingClass}>{moreHeading}</h2>}
-      <div>
+      <div class="border-t border-rule">
         {posts.slice(featured).map((p) => <PostRow post={p} />)}
       </div>
     </section>
