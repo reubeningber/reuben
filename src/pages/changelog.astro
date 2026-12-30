@@ -87,20 +87,20 @@ for (const entry of entries) {
   description="A running log of changes to reubeningber.com — new pages, features, and site engineering, going back to launch."
 >
   <div class="max-w-3xl">
-    <h1 class="text-4xl font-bold mb-4 text-primary tracking-wide">CHANGELOG</h1>
+    <h1 class="text-4xl font-bold mb-4 text-primary">Changelog</h1>
 
     <p class="text-lg leading-relaxed mb-12 text-secondary">
-      A running log of changes to this site — new pages, features, and engineering — going back to launch. Routine content (articles, field notes) isn't tracked here; see <a href="/articles/" class="text-accent hover:underline">Articles</a> and <a href="/field-notes/" class="text-accent hover:underline">Field Notes</a> for that.
+      A running log of changes to this site — new pages, features, and engineering — going back to launch. Routine content (articles, field notes) isn't tracked here; see <a href="/articles/" class="link">Articles</a> and <a href="/field-notes/" class="link">Field Notes</a> for that.
     </p>
 
     <div class="space-y-10">
       {months.map(({ label, entries: monthEntries }) => (
         <section>
-          <h2 class="text-sm font-bold mb-3 text-secondary tracking-widest uppercase">{label}</h2>
+          <h2 class="text-sm font-bold mb-3 text-secondary">{label}</h2>
           <ul class="space-y-3 border-l-2 border-gray-200 pl-5">
             {monthEntries.map((entry) => (
               <li class="text-lg leading-relaxed">
-                <a href={entry.url} target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">
+                <a href={entry.url} target="_blank" rel="noopener noreferrer" class="">
                   {entry.title}
                 </a>
                 <span class="block text-sm text-secondary">
@@ -114,7 +114,7 @@ for (const entry of entries) {
     </div>
 
     <div class="mt-16 pt-6 border-t border-gray-200 text-sm text-secondary">
-      <p>Sourced from the <a href={`${REPO}/commits/main`} target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">commit history</a> on GitHub.</p>
+      <p>Sourced from the <a href={`${REPO}/commits/main`} target="_blank" rel="noopener noreferrer" class="link">commit history</a> on GitHub.</p>
     </div>
   </div>
 </Base>

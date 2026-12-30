@@ -36,7 +36,8 @@ src/
     Header.astro        # Site nav (START HERE, WORK, ARTICLES, FIELD NOTES, PHOTOS, CONTACT)
     OpenToWorkBanner.astro # Orange strip above the header on every page: OPEN TO WORK (expands to the same message as the /work/ box) | Resume | Email Me | LinkedIn, all from src/data/work.ts; remove from BaseLayout once Reuben takes a new role
     Footer.astro        # Footer
-    PostList.astro      # Renders post cards (top 4) + list (remaining); used on homepage and /articles/
+    PostList.astro      # Renders a list of PostRow items (first few with image + excerpt); used on homepage and /articles/
+    PostRow.astro       # One post in a list: title, subtitle or excerpt, "date in Category", optional thumbnail
     Breadcrumbs.astro   # Breadcrumb nav component
     ReadingCover.astro  # Book cover card for /reading — hover-reveals a genre badge (top-left) and a 5-star rating row (bottom); data-title/data-author/data-audio/data-rating/data-genre attrs drive client-side filtering
   pages/
@@ -162,8 +163,11 @@ Post content here.
 ## Layout & Styling Notes
 
 - All pages inherit `BaseLayout.astro` — do not add analytics, OG tags, or structured data elsewhere
-- The accent color is orange (`text-accent` = `#c2410c`, i.e. orange-700 — darkened from orange-600 to pass WCAG AA contrast on white); primary text is dark (`text-primary`)
-- All heading text is rendered `toUpperCase()` via JS in templates — write titles in normal case in Markdown
+- Palette (tokens in `tailwind.config.cjs`, CSS variables in `global.css`): ink `primary` #1d2433 for text, headlines and links; graphite `secondary` #5b6472 for dates and captions; `rule` #e2e5ea for lines between list items; signal orange `accent` #c2410c only for the Open to Work banner and the one main button on a page; blue pencil `pencil` #a8d8ea only for link hover and text selection. Don't use orange for links or decoration.
+- Type: Newsreader (`font-serif`) for headlines and article text, Hanken Grotesk (`font-sans`, the default) for the interface. Both load from Google Fonts in `BaseLayout.astro`. Article text is 19px with a 1.6 line height and about 70 characters per line (`.prose` in `global.css`).
+- Headings are sentence case, written as-is (no `toUpperCase()`, no `uppercase`/`tracking-*` classes). The one exception is OPEN TO WORK in the banner. No arrows on link text, and no middle dots in meta lines.
+- Inline links use the `link` class (ink, underlined). Lists of posts use `PostRow.astro` (title, subtitle or excerpt, "date in Category", optional thumbnail), not cards. Dates use `formatPostDate()` from `src/utils/content.ts`.
+- Keyboard focus is a visible ink outline everywhere (`:focus-visible` in `global.css`); motion respects `prefers-reduced-motion`.
 - The Rock Salt font (Google Fonts) is used only for the site logo/name in `Header.astro`
 - Tailwind prose classes style Markdown body content in `PostLayout.astro`
 
@@ -205,7 +209,7 @@ Defined in `Header.astro`:
 
 ## Series (pillar pages)
 
-`/parenting/` and `/adhd-and-motivation/` are hand-curated hub pages that group related posts into sections. The groupings, intro copy and section headings live in `src/data/series.ts`. Post titles and summaries come from each post's frontmatter (`subTitle`, then `description`, then an excerpt), and `SeriesLayout.astro` renders the page with `CollectionPage`/`ItemList` schema. Any post listed in a series gets a "This post is part of …" link at the end (`PostLayout.astro`), and every series gets a card in the "Start with a topic" strip on `/articles/`, between the two latest-post cards and the rest of the list (`src/pages/articles/index.astro`, passed into `PostList`'s `after-recent` slot and built from the `series` array, so new series appear there automatically). Series pages are added to `sitemap.xml` automatically.
+`/parenting/` and `/adhd-and-motivation/` are hand-curated hub pages that group related posts into sections. The groupings, intro copy and section headings live in `src/data/series.ts`. Post titles and summaries come from each post's frontmatter (`subTitle`, then `description`, then an excerpt), and `SeriesLayout.astro` renders the page with `CollectionPage`/`ItemList` schema. Any post listed in a series gets a "This post is part of …" link at the end (`PostLayout.astro`), and every series gets a line in the "Start with a topic" list at the top of `/articles/`, above the posts (`src/pages/articles/index.astro`, built from the `series` array, so new series appear there automatically). Series pages are added to `sitemap.xml` automatically.
 
 - **Adding a post to a series:** add its filename (without `.md`) to the right section in `src/data/series.ts`.
 - **Adding a new series:** add an entry to `series`, then create `src/pages/{slug}.astro` (copy `parenting.astro`).

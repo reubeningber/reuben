@@ -17,6 +17,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 // Set in netlify.toml so deploy previews don't count as visits.
 const analyticsEnabled = import.meta.env.PUBLIC_DISABLE_ANALYTICS !== "true";
 const rockSaltUrl = "https://fonts.googleapis.com/css2?family=Rock+Salt&display=swap&text=Reuben%20Ingber";
+// Newsreader (headlines, reading text) and Hanken Grotesk (interface). See docs/design.md.
+const textFontsUrl = "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap";
 ---
 <html lang="en">
   <head>
@@ -36,6 +38,7 @@ const rockSaltUrl = "https://fonts.googleapis.com/css2?family=Rock+Salt&display=
     <!-- Rock Salt is only used for the name in the header: subset it to those glyphs and load it without blocking render -->
     <link rel="preload" as="style" href={rockSaltUrl} onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href={rockSaltUrl}></noscript>
+    <link rel="stylesheet" href={textFontsUrl}>
     
     <!-- Favicons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -82,7 +85,7 @@ const rockSaltUrl = "https://fonts.googleapis.com/css2?family=Rock+Salt&display=
     
     <!-- Additional SEO -->
     <meta name="author" content="Reuben Ingber" />
-    <meta name="theme-color" content="#ea580c" />
+    <meta name="theme-color" content="#c2410c" />
     
     <!-- Enhanced Structured Data -->
     <script type="application/ld+json">

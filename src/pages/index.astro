@@ -85,11 +85,11 @@ const heroSizes = '(max-width: 896px) calc(100vw - 3rem), 848px';
 
     <div class="prose-lg text-xl max-w-none">
       <p class="text-gray-800 leading-relaxed mb-4">
-        For more than 13 years I've built tools for people who aren't engineers, most recently as an Engineering Manager at Business Insider. Now I'm <a href="/work/" class="text-accent underline underline-offset-2">looking for my next role</a>.
+        For more than 13 years I've built tools for people who aren't engineers, most recently as an Engineering Manager at Business Insider. Now I'm <a href="/work/" class="link">looking for my next role</a>.
       </p>
 
       <p class="text-gray-800 leading-relaxed mb-4">
-        Father of two and Queens native, I am also a runner and a taker of <a href="https://photos.reubeningber.com" class="text-accent underline underline-offset-2">photos</a>. My most important job is waking up my kids every morning and making sure they have a great day.
+        Father of two and Queens native, I am also a runner and a taker of <a href="https://photos.reubeningber.com" class="link">photos</a>. My most important job is waking up my kids every morning and making sure they have a great day.
       </p>
       
       <p class="text-gray-800 leading-relaxed mb-4">
@@ -101,17 +101,17 @@ const heroSizes = '(max-width: 896px) calc(100vw - 3rem), 848px';
       </p>
 
       <p class="text-gray-800 leading-relaxed mb-4">
-        Here you'll find my <a href="/articles/" class="text-accent underline underline-offset-2">thoughts</a> on <a href="/articles/category/fatherhood/" class="text-accent underline underline-offset-2">parenting</a>, <a href="/articles/category/engineering-management/" class="text-accent underline underline-offset-2">engineering</a>, the occasional race report, and other musings. You can also check out some of my latest <a href="https://photos.reubeningber.com" class="text-accent underline underline-offset-2">photography</a>.
+        Here you'll find my <a href="/articles/" class="link">thoughts</a> on <a href="/articles/category/fatherhood/" class="link">parenting</a>, <a href="/articles/category/engineering-management/" class="link">engineering</a>, the occasional race report, and other musings. You can also check out some of my latest <a href="https://photos.reubeningber.com" class="link">photography</a>.
       </p>
 
       <p class="text-gray-800 leading-relaxed mb-4">
-        I love meeting interesting people and hearing their stories. Whether you're a fellow parent, engineer, runner, photographer, or just someone doing meaningful work, I'd love to <a href="/contact/" class="text-accent underline underline-offset-2">connect</a>.
+        I love meeting interesting people and hearing their stories. Whether you're a fellow parent, engineer, runner, photographer, or just someone doing meaningful work, I'd love to <a href="/contact/" class="link">connect</a>.
       </p>
       
     </div>
     
     <div class="mt-6">
-      <a href="/start-here/" class="inline-block border-2 border-accent text-accent text-xl font-semibold px-6 py-3 hover:bg-accent hover:text-white transition-colors duration-200 no-underline tracking-wide">
+      <a href="/start-here/" class="inline-block border-2 border-accent text-accent text-xl font-semibold px-6 py-3 hover:bg-accent hover:text-white transition-colors duration-200 no-underline">
         READ MORE FUN FACTS ABOUT ME HERE.
       </a>
     </div>
@@ -121,12 +121,12 @@ const heroSizes = '(max-width: 896px) calc(100vw - 3rem), 848px';
 
   <section>
     <div class="mb-8">
-      <h2 class="text-3xl font-bold mb-4 text-primary tracking-wide">RECENT ARTICLES</h2>
+      <h2 class="text-3xl font-bold mb-4 text-primary">Recent articles</h2>
       <hr class="border-gray-200" />
     </div>
     <PostList limit={2} />
     <div class="mt-8 pt-6 text-right">
-      <a href="/articles/" class="inline-flex items-center gap-1.5 text-accent hover:underline font-semibold text-sm">
+      <a href="/articles/" class="inline-flex items-center gap-1.5 link font-semibold text-sm">
         VIEW ALL ARTICLES
         <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M13.172 12l-4.95-4.95 1.414-1.414L16 12l-6.364 6.364-1.414-1.414z"/></svg>
       </a>
@@ -136,7 +136,7 @@ const heroSizes = '(max-width: 896px) calc(100vw - 3rem), 848px';
   {recentNotes.length > 0 && (
     <section class="mt-16">
       <div class="mb-8">
-        <h2 class="text-3xl font-bold mb-4 text-primary tracking-wide">RECENTLY NOTED</h2>
+        <h2 class="text-3xl font-bold mb-4 text-primary">Recently noted</h2>
         <hr class="border-gray-200" />
       </div>
       <div class="space-y-5">
@@ -156,10 +156,10 @@ const heroSizes = '(max-width: 896px) calc(100vw - 3rem), 848px';
                   href={isLink ? note.data.url : `/field-notes/${note.slug}/`}
                   target={isLink ? '_blank' : undefined}
                   rel={isLink ? 'noopener noreferrer' : undefined}
-                  class="font-semibold text-primary hover:text-accent transition-colors no-underline"
+                  class="font-semibold text-primary transition-colors no-underline"
                 >
                   {note.data.title}
-                  {isLink && <span class="text-orange-400 ml-1 font-normal">↗</span>}
+                  {isLink && <span class="text-secondary ml-1 font-normal">↗</span>}
                 </a>
               </p>
             </div>
@@ -167,7 +167,7 @@ const heroSizes = '(max-width: 896px) calc(100vw - 3rem), 848px';
         })}
       </div>
       <div class="mt-6 text-right">
-        <a href="/field-notes/" class="inline-flex items-center gap-1.5 text-accent hover:underline font-semibold text-sm">
+        <a href="/field-notes/" class="inline-flex items-center gap-1.5 link font-semibold text-sm">
           ALL FIELD NOTES
           <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M13.172 12l-4.95-4.95 1.414-1.414L16 12l-6.364 6.364-1.414-1.414z"/></svg>
         </a>
