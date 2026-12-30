@@ -11,7 +11,7 @@ const image = getImageConfig(post.data.image, cloudName, [400, 600, 800]);
 const href = `/articles/${post.slug}/`;
 const summary = post.data.subTitle || createExcerpt(post.body);
 ---
-<article class="flex flex-col bg-white border border-rule rounded-lg overflow-hidden hover:border-primary">
+<article class="w-full flex flex-col bg-white border border-rule rounded-lg overflow-hidden hover:border-primary">
   {image && (
     <a href={href} tabindex="-1" aria-hidden="true" class="block">
       <img

@@ -106,9 +106,14 @@ const photoUrl = (id, w) => `https://res.cloudinary.com/${cloudName}/image/uploa
   {aiPosts.length > 0 && (
     <section aria-labelledby="ai-heading" class="mb-20">
       <h2 id="ai-heading" class="text-3xl mb-4">Building with AI</h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {aiPosts.map(p => <PostCard post={p} compact />)}
-      </div>
+      {/* On phones the cards scroll sideways and snap, with the next card peeking in; three across from md up. */}
+      <ul class="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-6 -mx-6 px-6 pb-3 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:mx-0 md:px-0 md:pb-0" aria-label="Posts about building with AI">
+        {aiPosts.map(p => (
+          <li class="shrink-0 w-[80%] snap-start flex md:w-auto">
+            <PostCard post={p} compact />
+          </li>
+        ))}
+      </ul>
       <p class="mt-6"><a href="/building-with-ai/" class="link font-semibold">All posts on building with AI</a></p>
     </section>
   )}
