@@ -40,7 +40,7 @@ export const selectedWork: WorkItem[] = [
     title: "AI question-and-answer feature for readers",
     context: "Business Insider, 2026",
     description:
-      "I led the team that launched a feature that generates questions from a new story, then answers the one a reader clicks using Business Insider content. Editors, engineers and product managers evaluated about 200 articles over several weeks for accuracy, relevance and voice. The evals caught outdated job titles for public figures, so we added a check against more recent data, which fixed the problem. We measured engagement through clicks to a second story and scroll depth.",
+      "I led the team that launched a feature that generates questions from a new story, then answers the one a reader clicks using Business Insider content. Editors, engineers and product managers evaluated about 200 articles for accuracy, relevance and voice over two sprints before launch, and we kept evaluating it while the feature was live. The evals caught outdated job titles for public figures, so we added a check against more recent data, which fixed the problem. We measured engagement through clicks to a second story and scroll depth. The feature has since been deprecated.",
   },
   {
     id: "searchable-data-tables",
