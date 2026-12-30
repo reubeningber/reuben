@@ -85,6 +85,7 @@ h1, h2, h3, h4, h5, h6 {
 .prose {
   @apply text-primary font-serif;
   max-width: 42rem; /* about 70 characters at 19px Newsreader */
+  overflow-wrap: break-word; /* long URLs wrap instead of widening the page on phones */
 }
 
 .prose a {
