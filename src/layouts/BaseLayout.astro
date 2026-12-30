@@ -8,7 +8,8 @@ import OpenToWorkBanner from "../components/OpenToWorkBanner.astro";
 const { 
   title = "Reuben Ingber | Engineering Leader, Photographer, Dad",
   description = "Father of two in Queens, NY. Engineering leader, most recently an Engineering Manager at Business Insider, now open to new roles. Runner, photographer, and writer sharing thoughts on parenting, engineering, and life.",
-  ogImage = "https://res.cloudinary.com/dt3vcpkj6/image/upload/f_auto,w_1200,h_630,c_fill,g_face/v1761245976/web_assets/reuben_ingber_october_2025.jpg",
+  ogImage = "https://res.cloudinary.com/dt3vcpkj6/image/upload/f_jpg,q_auto,w_1200,h_630,c_fill,g_face/v1761245976/web_assets/reuben_ingber_october_2025.jpg",
+  ogType = "website",
   keywords,
   isHomepage = false
 } = Astro.props;
@@ -16,6 +17,9 @@ const {
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 // Set in netlify.toml so deploy previews don't count as visits.
 const analyticsEnabled = import.meta.env.PUBLIC_DISABLE_ANALYTICS !== "true";
+// Set in netlify.toml so deploy previews stay out of search results. Production
+// (GitHub Pages) never sets it, so the live site stays indexable.
+const noindex = import.meta.env.PUBLIC_NOINDEX === "true";
 const rockSaltUrl = "https://fonts.googleapis.com/css2?family=Rock+Salt&display=swap&text=Reuben%20Ingber";
 // Newsreader (headlines, reading text) and Hanken Grotesk (interface). See docs/design.md.
 const textFontsUrl = "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap";
@@ -27,6 +31,7 @@ const textFontsUrl = "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wg
     <meta name="description" content={description} />
     {keywords && <meta name="keywords" content={keywords} />}
     <link rel="canonical" href={canonicalURL} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     
     <!-- Sitemap for SEO -->
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
@@ -67,11 +72,15 @@ const textFontsUrl = "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wg
     )}
     
     <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="Reuben Ingber" />
     
     <!-- Twitter -->
@@ -96,7 +105,7 @@ const textFontsUrl = "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wg
         "name": "Reuben Ingber",
         "alternateName": "Reuben",
         "url": "https://reubeningber.com",
-        "image": "https://res.cloudinary.com/dt3vcpkj6/image/upload/f_auto,w_400,h_400,c_fill,g_face/v1761245976/web_assets/reuben_ingber_october_2025.jpg",
+        "image": "https://res.cloudinary.com/dt3vcpkj6/image/upload/f_jpg,q_auto,w_400,h_400,c_fill,g_face/v1761245976/web_assets/reuben_ingber_october_2025.jpg",
         "jobTitle": "Engineering leader",
         "alumniOf": {
           "@type": "Organization",

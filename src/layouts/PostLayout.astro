@@ -97,7 +97,7 @@ const relatedPosts = frontmatter?.category
       .slice(0, 3)
   : [];
 ---
-<Base title={`${frontmatter?.title || 'Blog Post'} · Reuben Ingber`} description={metaDescription} ogImage={ogImage} keywords={frontmatter?.tags?.join(', ')}>
+<Base title={`${frontmatter?.title || 'Blog Post'} · Reuben Ingber`} description={metaDescription} ogImage={ogImage} ogType="article" keywords={frontmatter?.tags?.join(', ')}>
   <!-- Blog Post Structured Data -->
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(blogPostingSchema)}></script>
   {frontmatter?.canonicalURL && (

@@ -188,6 +188,7 @@ Both are left out of Netlify deploy previews (`PUBLIC_DISABLE_ANALYTICS`).
 | `PUBLIC_CLOUDINARY_CLOUD_NAME` | Cloudinary cloud name for image URLs |
 | `SHOW_DRAFTS` | Set to `"true"` in dev to preview draft posts |
 | `PUBLIC_DISABLE_ANALYTICS` | `"true"` leaves out GA4 and Cloudflare Web Analytics. Set in `netlify.toml` so deploy previews don't count as visits; unset in production |
+| `PUBLIC_NOINDEX` | `"true"` adds `<meta name="robots" content="noindex, nofollow">`. Set in `netlify.toml` so deploy previews stay out of search results; never set it in production |
 | `CLOUDINARY_API_KEY` / `CLOUDINARY_API_SECRET` | Signed Cloudinary uploads (repo secrets); only used by `scripts/update-reading.mjs`, not the site build |
 | `ANTHROPIC_API_KEY` | Optional. Used by `scripts/lib/genre.mjs` to classify new books' genre; falls back to a weaker Open Library keyword heuristic when unset. Not used by the site build |
 

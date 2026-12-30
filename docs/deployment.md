@@ -26,6 +26,7 @@ Every pull request gets its own preview URL from Netlify, so a change can be che
 - **Build settings** are `npm run build` into `dist/`, with Node from `.nvmrc` (Netlify reads it, so bumping Node there covers previews too).
 - **`PUBLIC_CLOUDINARY_CLOUD_NAME`** is set in `netlify.toml` itself rather than in the Netlify UI. It isn't a secret: the cloud name is in every image URL on the site.
 - **Analytics are off** in previews (`PUBLIC_DISABLE_ANALYTICS = "true"`), so preview visits don't show up in GA4 or Cloudflare Web Analytics.
+- **Previews aren't indexed.** `PUBLIC_NOINDEX = "true"` adds a `robots` noindex meta tag, and a `[[headers]]` rule sends `X-Robots-Tag: noindex, nofollow` on everything Netlify serves. Production on GitHub Pages sets neither, and every page's canonical URL points at reubeningber.com.
 - **Search engines:** Netlify sends `X-Robots-Tag: noindex` on deploy previews, and every page's canonical URL points at reubeningber.com, so previews don't compete with the real site.
 
 The Netlify site is connected to this repo through Netlify's GitHub app. Netlify posts the preview link on each PR (as a comment and a check), and updates it on every push to the PR branch. Previews are built for PRs against `main`.

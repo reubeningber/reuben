@@ -10,7 +10,8 @@ He also builds personal AI agents with Claude, such as an outfit-planning assist
 
 ## Work and resume
 - /work/ — roles he's looking for and selected work
-- /resume/ — resume
+- /resume/ — resume (also as a PDF: /reuben-ingber-resume.pdf)
+- /building-with-ai/ — his posts on building with AI agents, grouped by topic
 - /contact/ — email and LinkedIn
 
 ## Engineering and AI writing
@@ -18,6 +19,7 @@ He also builds personal AI agents with Claude, such as an outfit-planning assist
 - /articles/2026-07-21-the-black-t-shirt-rut/
 - /articles/2026-09-16-the-zeke-and-judi-weekly-briefing/
 - /articles/2026-03-12-ai-is-making-it-hard-to-step-away/
+- /articles/2026-07-28-the-window-crew/
 - /articles/2025-10-23-the-solutions-log/
 - /articles/2026-06-12-i-made-a-knicks-shirt-generator-because-taylor-swift-wore-one-at-the-nba-finals/
 
@@ -27,6 +29,8 @@ He also builds personal AI agents with Claude, such as an outfit-planning assist
 - /articles/2025-11-24-i-thought-i-was-distracted-turns-out-it-was-adhd/
 - /articles/2026-06-15-fathers-day-without-my-dad/
 - /start-here/
+- /parenting/
+- /adhd-and-motivation/
 
 ## Author
 Reuben Ingber <https://reubeningber.com/start-here/>

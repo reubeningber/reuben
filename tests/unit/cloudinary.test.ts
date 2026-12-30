@@ -71,13 +71,13 @@ describe('getOgImageUrl', () => {
   it('builds an og image for a cloudinary URL', () => {
     const url = 'https://res.cloudinary.com/demo-cloud/image/upload/v1700000000/web_assets/photo.jpg';
     expect(getOgImageUrl(url, cloudName)).toBe(
-      'https://res.cloudinary.com/demo-cloud/image/upload/f_auto,w_1200,h_630,c_fill/v1761245976/web_assets/photo.jpg'
+      'https://res.cloudinary.com/demo-cloud/image/upload/f_jpg,q_auto,w_1200,h_630,c_fill/v1761245976/web_assets/photo.jpg'
     );
   });
 
   it('builds an og image for a web_assets/ path', () => {
     expect(getOgImageUrl('web_assets/foo.jpg', cloudName)).toBe(
-      'https://res.cloudinary.com/demo-cloud/image/upload/f_auto,w_1200,h_630,c_fill/v1761245976/web_assets/foo.jpg'
+      'https://res.cloudinary.com/demo-cloud/image/upload/f_jpg,q_auto,w_1200,h_630,c_fill/v1761245976/web_assets/foo.jpg'
     );
   });
 
