@@ -73,12 +73,14 @@ test.describe('sitemap.xml', () => {
     const res = await request.get('/sitemap.xml');
     const xml = await res.text();
     const staticPages = [
-      '/', '/start-here/', '/articles/', '/field-notes/', '/contact/',
-      '/friends/', '/now/', '/reading/', '/uses/', '/colophon/', '/changelog/',
+      '/', '/start-here/', '/work/', '/resume/', '/articles/', '/field-notes/', '/contact/',
+      '/friends/', '/now/', '/reading/', '/colophon/', '/changelog/', '/building-with-ai/',
     ];
     for (const page of staticPages) {
       expect(xml).toContain(`<loc>https://reubeningber.com${page}</loc>`);
     }
+    // /uses/ is hidden (footer and sitemap) until the page is updated.
+    expect(xml).not.toContain('<loc>https://reubeningber.com/uses/</loc>');
   });
 
   test('includes at least one published article', async ({ request }) => {

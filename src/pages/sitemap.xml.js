@@ -31,7 +31,7 @@ export async function GET() {
     '/friends/',
     '/now/',
     '/reading/',
-    '/uses/',
+    // '/uses/' is left out until the page is updated (it's also hidden from the footer).
     '/colophon/',
     '/changelog/',
     '/identity-statement/',
