@@ -1,21 +1,53 @@
 ---
-// Site-wide strip above the header while Reuben is job hunting.
+// Site-wide strip above the header while Reuben is job hunting. OPEN TO WORK
+// expands it to show the same message as the Open to Work box on /work/.
 // Remove it from BaseLayout.astro once he's taken a new role.
-const links = [
-  { href: "/work/", label: "Open to Work" },
-  { href: "/resume/", label: "Resume" },
-  { href: "/work/#selected-work", label: "Sample Work" },
-];
+import { lookingFor, contactLinks } from "../data/work";
+
+const linkClass =
+  "text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2";
 ---
 <nav aria-label="Open to work" class="bg-accent text-white print:hidden">
-  <ul class="flex flex-wrap items-center justify-center gap-x-2 px-4 py-1.5 text-xs sm:text-sm font-semibold tracking-wide">
-    {links.map((link, i) => (
-      <li class="flex items-center gap-x-2">
-        {i > 0 && <span aria-hidden="true" class="opacity-70">|</span>}
-        <a href={link.href} class="text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2">
-          {link.label}
-        </a>
-      </li>
-    ))}
-  </ul>
+  <div class="flex flex-wrap items-center justify-center gap-x-2 px-4 py-1.5 text-xs sm:text-sm font-semibold tracking-wide">
+    <button
+      type="button"
+      id="open-to-work-toggle"
+      aria-expanded="false"
+      aria-controls="open-to-work-panel"
+      class={`inline-flex items-center gap-1 uppercase ${linkClass}`}
+    >
+      Open to Work
+      <svg id="open-to-work-chevron" class="w-3.5 h-3.5 transition-transform" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.06l3.71-3.83a.75.75 0 111.08 1.04l-4.25 4.39a.75.75 0 01-1.08 0L5.21 8.27a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+      </svg>
+    </button>
+    <ul class="contents">
+      {contactLinks.map((link) => (
+        <li class="flex items-center gap-x-2">
+          <span aria-hidden="true" class="opacity-70">|</span>
+          <a
+            href={link.href}
+            target={link.external ? "_blank" : undefined}
+            rel={link.external ? "noopener noreferrer" : undefined}
+            class={linkClass}
+          >{link.label}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <div id="open-to-work-panel" hidden class="px-4 pb-3 text-center text-sm sm:text-base">
+    <p class="max-w-2xl mx-auto">{lookingFor}</p>
+  </div>
 </nav>
+
+<script>
+  const otwToggle = document.getElementById('open-to-work-toggle');
+  const otwPanel = document.getElementById('open-to-work-panel');
+  const otwChevron = document.getElementById('open-to-work-chevron');
+  otwToggle?.addEventListener('click', () => {
+    const open = otwToggle.getAttribute('aria-expanded') === 'true';
+    otwToggle.setAttribute('aria-expanded', String(!open));
+    otwPanel.hidden = open;
+    otwChevron?.classList.toggle('rotate-180', !open);
+  });
+</script>
