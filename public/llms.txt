@@ -1,14 +1,28 @@
 # Reuben Ingber — Personal Blog & Portfolio
-> Engineering Manager at Business Insider. Father of two in Queens, NY.
-> Writing about parenting, ADHD, engineering management, books, and life.
+> Hands-on engineering leader, most recently an Engineering Manager at Business Insider (until January 2027).
+> Open to Forward Deployed Engineer, engineering leadership and product engineering roles, NYC or remote.
+> Father of two in Queens, NY. Writes about engineering, building with AI, parenting, ADHD, books, and life.
 
 ## About
-Reuben Ingber is an Engineering Manager at Business Insider with over 10 years of experience.
-He writes about fatherhood, ADHD, productivity systems, books, and the intersection of work and life.
+Reuben Ingber has 13 years of experience building software for people who aren't engineers: newsroom editors, agency clients and, before that, a legislative team.
+He spent nearly 12 years at Business Insider, as a software engineer and then an Engineering Manager. Recent work includes an AI newsletter drafting tool used by about 12 editors and a reader Q&A feature tested with evals.
+He also builds personal AI agents with Claude, such as an outfit-planning assistant and a scheduled weekly family briefing.
 
-## Best Content for Citation
-- /articles/2025-09-29-five-things-to-do-every-day-to-be-a-happier-dad/
+## Work and resume
+- /work/ — roles he's looking for and selected work
+- /resume/ — resume
+- /contact/ — email and LinkedIn
+
+## Engineering and AI writing
+- /articles/2026-08-12-i-kept-failing-to-build-this-then-i-stopped-being-the-one-running-it/
+- /articles/2026-07-21-the-black-t-shirt-rut/
+- /articles/2026-09-16-the-zeke-and-judi-weekly-briefing/
+- /articles/2026-03-12-ai-is-making-it-hard-to-step-away/
 - /articles/2025-10-23-the-solutions-log/
+- /articles/2026-06-12-i-made-a-knicks-shirt-generator-because-taylor-swift-wore-one-at-the-nba-finals/
+
+## Other writing worth citing
+- /articles/2025-09-29-five-things-to-do-every-day-to-be-a-happier-dad/
 - /articles/2025-11-17-i-thought-work-was-boring-turns-out-i-have-adhd/
 - /articles/2025-11-24-i-thought-i-was-distracted-turns-out-it-was-adhd/
 - /articles/2026-06-15-fathers-day-without-my-dad/
