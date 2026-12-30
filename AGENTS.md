@@ -36,18 +36,19 @@ src/
     Header.astro        # Site nav (START HERE, WORK, ARTICLES, FIELD NOTES, PHOTOS, CONTACT)
     OpenToWorkBanner.astro # Orange strip above the header on every page: OPEN TO WORK (expands to the same message as the /work/ box) | Resume | Email Me | LinkedIn, all from src/data/work.ts; remove from BaseLayout once Reuben takes a new role
     Footer.astro        # Footer
-    PostList.astro      # Renders a list of PostRow items (first few with image + excerpt); used on homepage and /articles/
+    PostList.astro      # Renders a list of PostRow items (first few with image + excerpt); used on /articles/
     PostRow.astro       # One post in a list: title, subtitle or excerpt, "date in Category", optional thumbnail
+    SelectedWorkList.astro  # Selected work as a list (name, bold result line, paragraph); /work/ shows all, the homepage the top 3
     Breadcrumbs.astro   # Breadcrumb nav component
     ReadingCover.astro  # Book cover card for /reading — hover-reveals a genre badge (top-left) and a 5-star rating row (bottom); data-title/data-author/data-audio/data-rating/data-genre attrs drive client-side filtering
   pages/
-    index.astro                         # Homepage — hero image + bio + PostList (limit 4)
+    index.astro                         # Homepage — statement with portrait, top 3 selected work, 3 Building with AI posts (homepageAiPosts in series.ts), a short bio with 3 photos, recent field notes
     articles/index.astro                # All articles — full PostList
     articles/[...slug].astro            # Individual post pages
     articles/category/[category].astro  # Category archive pages
     contact.astro
-    work.astro                          # Job-search page: pitch, roles wanted, selected work (#selected-work), resume and contact links
-    resume.astro                        # HTML resume (no phone number); print-friendly, since header, footer and banner are print:hidden
+    work.astro                          # Job-search page: pitch, roles wanted, selected work (#selected-work, via SelectedWorkList.astro), resume and contact links; share image is public/og/work.png
+    resume.astro                        # HTML resume (no phone number); print-friendly, since header, footer and banner are print:hidden. The downloadable PDF, public/reuben-ingber-resume.pdf, is built from this page by scripts/make-resume-pdf.sh: rerun it and commit the PDF whenever work.ts or this page changes
     start-here.astro
     identity-statement.astro
     parenting.astro                     # Pillar page — see "Series (pillar pages)" below
@@ -56,7 +57,7 @@ src/
     rss.xml.js                          # RSS feed
     sitemap.xml.js                      # Sitemap — the only one; @astrojs/sitemap was removed because it listed draft posts
   data/
-    work.ts              # Content for /work/ and /resume/ (pitch, selected work, experience, skills); edit here, not in the pages
+    work.ts              # Content for /work/, /resume/ and the homepage (pitch, selected work with a bold result line each, experience, skills); edit here, not in the pages
   utils/
     icons.ts             # Shared inline-SVG star path constants (STAR_FILLED/STAR_EMPTY), used by ReadingCover.astro and reading.astro
   styles/
@@ -209,7 +210,7 @@ Defined in `Header.astro`:
 
 ## Series (pillar pages)
 
-`/parenting/` and `/adhd-and-motivation/` are hand-curated hub pages that group related posts into sections. The groupings, intro copy and section headings live in `src/data/series.ts`. Post titles and summaries come from each post's frontmatter (`subTitle`, then `description`, then an excerpt), and `SeriesLayout.astro` renders the page with `CollectionPage`/`ItemList` schema. Any post listed in a series gets a "This post is part of …" link at the end (`PostLayout.astro`), and every series gets a line in the "Start with a topic" list at the top of `/articles/`, above the posts (`src/pages/articles/index.astro`, built from the `series` array, so new series appear there automatically). Series pages are added to `sitemap.xml` automatically.
+`/building-with-ai/`, `/parenting/` and `/adhd-and-motivation/` are hand-curated hub pages that group related posts into sections. The groupings, intro copy and section headings live in `src/data/series.ts`. Post titles and summaries come from each post's frontmatter (`subTitle`, then `description`, then an excerpt), and `SeriesLayout.astro` renders the page with `CollectionPage`/`ItemList` schema. Any post listed in a series gets a "This post is part of …" link at the end (`PostLayout.astro`), and every series gets a line in the "Start with a topic" list at the top of `/articles/`, above the posts (`src/pages/articles/index.astro`, built from the `series` array, so new series appear there automatically). Series pages are added to `sitemap.xml` automatically.
 
 - **Adding a post to a series:** add its filename (without `.md`) to the right section in `src/data/series.ts`.
 - **Adding a new series:** add an entry to `series`, then create `src/pages/{slug}.astro` (copy `parenting.astro`).

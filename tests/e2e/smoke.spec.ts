@@ -14,7 +14,7 @@ test('articles index lists at least one post', async ({ page }) => {
 
 test('articles index links to every series pillar page', async ({ page }) => {
   await page.goto('/articles/');
-  for (const slug of ['parenting', 'adhd-and-motivation']) {
+  for (const slug of ['building-with-ai', 'parenting', 'adhd-and-motivation']) {
     await expect(page.locator(`section[aria-labelledby="topics-heading"] a[href="/${slug}/"]`)).toBeVisible();
   }
 });
@@ -85,4 +85,19 @@ test('the work and resume pages render', async ({ page }) => {
   await expect(page.locator('#selected-work')).toBeVisible();
   await page.goto('/resume/');
   await expect(page.locator('h1')).toBeVisible();
+});
+
+test('the homepage leads with the statement, work and resume', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByText('I lead engineering teams', { exact: false }).first()).toBeVisible();
+  await expect(page.getByRole('link', { name: 'See my work' })).toHaveAttribute('href', '/work/');
+  await expect(page.getByRole('link', { name: 'Download resume' })).toHaveAttribute('href', '/reuben-ingber-resume.pdf');
+  await expect(page.locator('section[aria-labelledby="selected-work-heading"] li')).toHaveCount(3);
+  await expect(page.locator('footer a[href="/work/"]')).toBeVisible();
+});
+
+test('the resume PDF is served', async ({ request }) => {
+  const res = await request.get('/reuben-ingber-resume.pdf');
+  expect(res.status()).toBe(200);
+  expect(res.headers()['content-type']).toContain('pdf');
 });

@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/BaseLayout.astro";
-import { workIntro, lookingFor, contactLinks, selectedWork } from "../data/work";
+import SelectedWorkList from "../components/SelectedWorkList.astro";
+import { workIntro, lookingFor, contactLinks } from "../data/work";
 
 const description =
   "Reuben Ingber is an engineering leader open to Forward Deployed Engineer, engineering leadership and product engineering roles in NYC or remote. Selected work, resume and contact.";
@@ -8,6 +9,7 @@ const description =
 <Base
   title="Work: Reuben Ingber, Engineering Leader Open to New Roles"
   description={description}
+  ogImage="https://reubeningber.com/og/work.png"
 >
   <script type="application/ld+json" slot="head" set:html={JSON.stringify({
     "@context": "https://schema.org",
@@ -23,7 +25,7 @@ const description =
   <div class="max-w-3xl">
     <h1 class="text-4xl font-bold mb-6 text-primary">Work</h1>
 
-    <p class="text-xl text-gray-700 leading-relaxed mb-8">{workIntro}</p>
+    <p class="text-xl leading-relaxed mb-8">{workIntro}</p>
 
     <section aria-labelledby="looking-heading" class="mb-12 p-6 border border-rule rounded-lg">
       <h2 id="looking-heading" class="text-2xl font-bold mb-3 text-primary">Open to work</h2>
@@ -36,8 +38,8 @@ const description =
               target={link.external ? "_blank" : undefined}
               rel={link.external ? "noopener noreferrer" : undefined}
               class={i === 0
-                ? "inline-block px-4 py-2 bg-accent text-white font-semibold rounded-lg hover:opacity-90"
-                : "inline-block px-4 py-2 border-2 border-gray-300 rounded-lg font-semibold hover:border-primary"}
+                ? "btn-primary"
+                : "btn-secondary"}
             >{link.label}</a>
           </li>
         ))}
@@ -45,22 +47,11 @@ const description =
     </section>
 
     <section aria-labelledby="selected-work" class="mb-12">
-      <h2 id="selected-work" class="text-2xl font-bold mb-6 text-primary scroll-mt-6">Selected work</h2>
-      <ul class="space-y-8">
-        {selectedWork.map((item) => (
-          <li id={item.id} class="scroll-mt-6">
-            <h3 class="text-xl font-bold text-primary">{item.title}</h3>
-            <p class="text-sm text-secondary mb-2">{item.context}</p>
-            <p class="text-lg leading-relaxed text-gray-800">{item.description}</p>
-            {item.link && (
-              <p class="mt-2"><a href={item.link.href} class="link font-semibold">{item.link.label}</a></p>
-            )}
-          </li>
-        ))}
-      </ul>
+      <h2 id="selected-work" class="text-2xl font-bold mb-4 text-primary scroll-mt-6">Selected work</h2>
+      <SelectedWorkList />
     </section>
 
-    <section aria-labelledby="site-heading" class="border-t border-gray-200 pt-8">
+    <section aria-labelledby="site-heading" class="pt-4">
       <h2 id="site-heading" class="text-2xl font-bold mb-3 text-primary">This site</h2>
       <p class="text-lg leading-relaxed">
         This site is a work sample too. It’s built with Astro and AI coding agents, with unit and end-to-end tests, an <a href="https://github.com/reubeningber/reuben/blob/main/AGENTS.md" target="_blank" rel="noopener noreferrer" class="link font-semibold">AGENTS.md</a> guide for the agents and a <a href="/changelog/" class="link font-semibold">changelog</a> of every change. The <a href="https://github.com/reubeningber/reuben" target="_blank" rel="noopener noreferrer" class="link font-semibold">code is on GitHub</a>.

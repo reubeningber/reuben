@@ -1,0 +1,7 @@
+---
+import SeriesLayout from "../layouts/SeriesLayout.astro";
+import { series } from "../data/series";
+
+const current = series.find(s => s.slug === 'building-with-ai')!;
+---
+<SeriesLayout series={current} />

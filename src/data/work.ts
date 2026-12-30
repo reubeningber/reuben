@@ -23,6 +23,7 @@ export interface WorkItem {
   id: string;
   title: string;
   context: string; // who it was for, and the year
+  result: string; // one line with the outcome, shown in bold
   description: string;
   link?: { href: string; label: string };
 }
@@ -32,6 +33,7 @@ export const selectedWork: WorkItem[] = [
     id: "ai-newsletter-drafting-tool",
     title: "AI newsletter drafting tool",
     context: "Business Insider, 2026",
+    result: "12 editors, an estimated 1–2 hours saved each per newsletter day",
     description:
       "I built a system that picks five new articles for a newsletter and drafts its introduction, guided by 50–100 examples chosen by editors, article metrics and recency. It grew from six newsletters to 10, and 12 editors used it, saving an estimated one to two hours each per newsletter day. As we refined the prompt, their changes fell from a few articles to about one a week across all newsletters.",
   },
@@ -39,6 +41,7 @@ export const selectedWork: WorkItem[] = [
     id: "ai-question-and-answer-feature",
     title: "AI question-and-answer feature for readers",
     context: "Business Insider, 2026",
+    result: "About 200 articles evaluated for accuracy before launch",
     description:
       "I led the team that launched a feature that generates questions from a new story, then answers the one a reader clicks using Business Insider content. Editors, engineers and product managers evaluated about 200 articles over several weeks for accuracy, relevance and voice. The evals caught outdated job titles for public figures, so we added a check against more recent data, which fixed the problem. We measured engagement through clicks to a second story and scroll depth.",
   },
@@ -46,6 +49,7 @@ export const selectedWork: WorkItem[] = [
     id: "searchable-data-tables",
     title: "Searchable data tables for the newsroom",
     context: "Business Insider, 2025",
+    result: "Shipped in about 1.5 sprints, and used on a second story first",
     description:
       "Product had a high-value opportunity, a short deadline and no native support. I led the technical design, set a data contract so two teams could build in parallel, and built the CMS editing tool myself. It shipped in about 1.5 sprints, and the newsroom used it on another story before the original one ran.",
   },
@@ -53,6 +57,7 @@ export const selectedWork: WorkItem[] = [
     id: "image-checker",
     title: "Image checker for email producers",
     context: "Business Insider, 2025",
+    result: "Broken images caught before they reach a campaign",
     description:
       "Gmail was clipping oversized newsletters, and editors were fixing image URLs by hand. I built a web tool that validates, converts and previews images, and blocks broken ones before they reach a campaign.",
   },
@@ -60,6 +65,7 @@ export const selectedWork: WorkItem[] = [
     id: "personal-style-assistant",
     title: "Personal style assistant",
     context: "Personal, 2026",
+    result: "Plans outfits from more than 140 items I own",
     description:
       "I built a Claude skill that plans my outfits from a live Airtable database of more than 140 items I own. It weighs fit, season, occasion and what I’ve worn recently, logs what I choose, and checks past decisions before suggesting anything to buy.",
     link: { href: "/articles/2026-07-21-the-black-t-shirt-rut/", label: "Read the story behind it" },
@@ -68,6 +74,7 @@ export const selectedWork: WorkItem[] = [
     id: "weekly-briefing-agent",
     title: "Weekly briefing agent",
     context: "Personal, 2026",
+    result: "Reports a menu item only when it can point to the source",
     description:
       "A scheduled Claude agent reads a public school menu, checks it against preferences in Airtable, adds calendar reminders and emails a summary. It reports a menu item only when it can point to source text for that date; otherwise it marks the day unavailable.",
     link: { href: "/articles/2026-09-16-the-zeke-and-judi-weekly-briefing/", label: "Read how it works" },

@@ -20,6 +20,39 @@ export interface Series {
 
 export const series: Series[] = [
   {
+    slug: 'building-with-ai',
+    title: 'Building with AI',
+    metaTitle: 'Building with AI: Agents, Tools and Teams · Reuben Ingber',
+    description: 'What I have built with AI agents for my family and my own work, and what I think AI is changing for engineering teams.',
+    intro: "I build with AI agents most days, at work and at home. These posts cover the tools I've built with them, the ones that run parts of our family life, and what I think AI is changing for the people on engineering teams.",
+    sections: [
+      {
+        heading: 'Building tools with agents',
+        posts: [
+          '2026-08-12-i-kept-failing-to-build-this-then-i-stopped-being-the-one-running-it',
+          '2025-10-21-paris-anniversary-website',
+          '2026-07-13-i-added-a-few-new-pages-to-this-site',
+        ],
+      },
+      {
+        heading: 'Agents for family life',
+        posts: [
+          '2026-09-16-the-zeke-and-judi-weekly-briefing',
+          '2026-08-31-how-i-finally-tamed-the-school-calendar-chaos',
+          '2026-07-21-the-black-t-shirt-rut',
+        ],
+      },
+      {
+        heading: 'What AI is changing at work',
+        posts: [
+          '2026-07-28-the-window-crew',
+          '2026-03-12-ai-is-making-it-hard-to-step-away',
+          '2026-09-30-adding-a-secondary-display',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'parenting',
     title: 'Parenting',
     metaTitle: 'Parenting: Raising Two Kids in Queens · Reuben Ingber',
@@ -100,3 +133,10 @@ export const series: Series[] = [
 export function seriesForPost(postSlug: string): Series[] {
   return series.filter(s => s.sections.some(sec => sec.posts.includes(postSlug)));
 }
+
+// Three posts shown under "Building with AI" on the homepage, one from each section.
+export const homepageAiPosts = [
+  '2026-08-12-i-kept-failing-to-build-this-then-i-stopped-being-the-one-running-it',
+  '2026-09-16-the-zeke-and-judi-weekly-briefing',
+  '2026-07-28-the-window-crew',
+];

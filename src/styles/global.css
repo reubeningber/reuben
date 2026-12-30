@@ -47,6 +47,23 @@ a:hover {
   text-underline-offset: 3px;
 }
 
+/* Buttons. Orange is for the one main action on a page. */
+.btn-primary {
+  @apply inline-block px-5 py-2.5 rounded-md bg-accent text-white font-semibold no-underline;
+}
+.btn-primary:hover {
+  @apply text-white;
+  background-color: #9a3412; /* orange-800 */
+  text-decoration: none;
+}
+.btn-secondary {
+  @apply inline-block px-5 py-2.5 rounded-md border border-primary text-primary font-semibold no-underline;
+}
+.btn-secondary:hover {
+  @apply bg-primary text-white;
+  text-decoration: none;
+}
+
 /* Visible keyboard focus everywhere. */
 a:focus-visible,
 button:focus-visible,
