@@ -32,7 +32,7 @@ Headings are sentence case. OPEN TO WORK in the banner is the only text in capit
 ## Rules
 
 - Lines, labels and borders appear only when they separate or explain something.
-- Lists of posts and projects are lists with a thin rule between items, not cards.
+- Lists of posts and projects are lists with a thin rule between items. The exception is `/articles/`, where the two newest posts and the topics are cards with a thin border, no shadow and a darker border on hover.
 - Inline links are ink with an underline (`.link`). No arrows on link text.
 - Dates read "Nov 4, 2026" (`formatPostDate()`), and meta reads "Nov 4, 2026 in Running".
 - Keyboard focus is always visible (an ink outline).

@@ -36,18 +36,20 @@ const topics = series.map(s => ({
   </script>
   <h1 class="font-serif text-4xl font-semibold text-primary mb-8">Articles</h1>
 
-  <section aria-labelledby="topics-heading" class="mb-12">
-    <h2 id="topics-heading" class="font-serif text-2xl font-semibold text-primary mb-2">Start with a topic</h2>
-    <ul>
-      {topics.map(t => (
-        <li class="py-4 border-b border-rule last:border-b-0">
-          <a href={`/${t.slug}/`} class="font-serif text-xl font-semibold text-primary">{t.title}</a>
-          <span class="text-sm text-secondary ml-2">{t.count} posts</span>
-          <p class="mt-1 text-secondary leading-relaxed">{t.description}</p>
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <PostList featured={2} recentHeading="All articles" />
+  <PostList featured={2} recentHeading="Latest articles" moreHeading="More articles">
+    <section slot="after-recent" aria-labelledby="topics-heading">
+      <h2 id="topics-heading" class="font-serif text-2xl font-semibold text-primary mb-4">Start with a topic</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {topics.map(t => (
+          <a href={`/${t.slug}/`} class="block bg-white border border-rule rounded-lg p-5 hover:border-primary hover:no-underline">
+            <span class="flex items-baseline justify-between gap-3">
+              <span class="font-serif text-xl font-semibold text-primary">{t.title}</span>
+              <span class="text-sm text-secondary whitespace-nowrap">{t.count} posts</span>
+            </span>
+            <span class="block mt-1 text-secondary leading-relaxed">{t.description}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </PostList>
 </Base>
