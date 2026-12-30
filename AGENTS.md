@@ -33,7 +33,8 @@ src/
     BaseLayout.astro    # Root HTML shell — <head>, analytics, OG tags, structured data
     PostLayout.astro    # Wraps BaseLayout for article pages; handles image display, post nav
   components/
-    Header.astro        # Site nav (START HERE, ARTICLES, FIELD NOTES, PHOTOS, CONTACT)
+    Header.astro        # Site nav (START HERE, WORK, ARTICLES, FIELD NOTES, PHOTOS, CONTACT)
+    OpenToWorkBanner.astro # Orange strip above the header on every page: OPEN TO WORK (expands to the same message as the /work/ box) | Resume | Email Me | LinkedIn, all from src/data/work.ts; remove from BaseLayout once Reuben takes a new role
     Footer.astro        # Footer
     PostList.astro      # Renders post cards (top 4) + list (remaining); used on homepage and /articles/
     Breadcrumbs.astro   # Breadcrumb nav component
@@ -44,6 +45,8 @@ src/
     articles/[...slug].astro            # Individual post pages
     articles/category/[category].astro  # Category archive pages
     contact.astro
+    work.astro                          # Job-search page: pitch, roles wanted, selected work (#selected-work), resume and contact links
+    resume.astro                        # HTML resume (no phone number); print-friendly, since header, footer and banner are print:hidden
     start-here.astro
     identity-statement.astro
     parenting.astro                     # Pillar page — see "Series (pillar pages)" below
@@ -51,6 +54,8 @@ src/
     reading.astro                       # Tabbed year-by-year book log (2026 down to 2020, plus a trailing "2019…" tab for older/undated reads) — covers link out to Amazon; search by title/author and a "Filters" popover (icon-only on mobile, audiobooks toggle + exact-star-rating picker + genre dropdown) all span every year, switching to a cross-year results grid; selecting a year tab clears all filters and returns to plain browsing
     rss.xml.js                          # RSS feed
     sitemap.xml.js                      # Sitemap — the only one; @astrojs/sitemap was removed because it listed draft posts
+  data/
+    work.ts              # Content for /work/ and /resume/ (pitch, selected work, experience, skills); edit here, not in the pages
   utils/
     icons.ts             # Shared inline-SVG star path constants (STAR_FILLED/STAR_EMPTY), used by ReadingCover.astro and reading.astro
   styles/
@@ -184,6 +189,7 @@ Both are left out of Netlify deploy previews (`PUBLIC_DISABLE_ANALYTICS`).
 
 Defined in `Header.astro`:
 - START HERE → `/start-here/`
+- WORK → `/work/`
 - ARTICLES → `/articles/`
 - FIELD NOTES → `/field-notes/`
 - PHOTOS → `https://photos.reubeningber.com` (external)
