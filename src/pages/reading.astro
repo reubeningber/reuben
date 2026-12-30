@@ -41,7 +41,7 @@ const genres = [...genreCounts.entries()].sort((a, b) => b[1] - a[1]);
   description="A running record of the books I've read each year, going back to 2020 (plus older favorites without a logged date)."
 >
   <div class="max-w-4xl">
-    <h1 class="text-4xl font-bold mb-4 text-primary tracking-wide">READING</h1>
+    <h1 class="text-4xl font-bold mb-4 text-primary">Reading</h1>
 
     <p class="text-lg leading-relaxed mb-8 text-secondary">
       A running record of the books I've read each year.
@@ -65,7 +65,7 @@ const genres = [...genreCounts.entries()].sort((a, b) => b[1] - a[1]);
           id="reading-search"
           placeholder="Search by title or author…"
           aria-label="Search books by title or author"
-          class="w-full rounded-full border border-gray-200 py-2.5 pl-10 pr-4 text-lg leading-relaxed placeholder:text-secondary focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent"
+          class="w-full rounded-full border border-gray-200 py-2.5 pl-10 pr-4 text-lg leading-relaxed placeholder:text-secondary focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
         />
       </div>
 
@@ -77,7 +77,7 @@ const genres = [...genreCounts.entries()].sort((a, b) => b[1] - a[1]);
           aria-haspopup="true"
           aria-controls="filters-panel"
           aria-label="Filters"
-          class="relative flex items-center gap-1.5 rounded-full border border-gray-200 px-3 sm:px-4 py-2.5 text-sm font-semibold tracking-wide text-gray-700 hover:bg-gray-100 transition-colors"
+          class="relative flex items-center gap-1.5 rounded-full border border-gray-200 px-3 sm:px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-100 "
         >
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M7 12h10M10 18h4" />
@@ -85,7 +85,7 @@ const genres = [...genreCounts.entries()].sort((a, b) => b[1] - a[1]);
           <span class="hidden sm:inline">Filters</span>
           <span
             id="filters-count-badge"
-            class="hidden ml-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-orange-600 text-[10px] font-bold text-white"
+            class="hidden ml-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white"
           ></span>
         </button>
 
@@ -94,13 +94,13 @@ const genres = [...genreCounts.entries()].sort((a, b) => b[1] - a[1]);
           class="hidden absolute right-0 z-10 mt-2 w-64 rounded-2xl border border-gray-200 bg-white p-4 shadow-lg"
         >
           <div class="mb-4">
-            <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-secondary">Format</p>
+            <p class="mb-2 text-xs font-semibold text-secondary">Format</p>
             <button
               type="button"
               id="audio-filter-toggle"
               aria-pressed="false"
               aria-label={`Filter to audiobooks (${audioCount})`}
-              class="audio-filter-toggle flex items-center gap-1.5 px-3 py-2 text-sm font-semibold tracking-wide rounded-full transition-colors bg-gray-100 text-gray-700 hover:bg-gray-200"
+              class="audio-filter-toggle flex items-center gap-1.5 px-3 py-2 text-sm font-semibold rounded-full transition-colors bg-gray-100 text-gray-700 hover:bg-gray-200"
             >
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4" aria-hidden="true"><path d="M12 4C7.58172 4 4 7.58172 4 12H7C8.10457 12 9 12.8954 9 14V19C9 20.1046 8.10457 21 7 21H4C2.89543 21 2 20.1046 2 19V12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12V19C22 20.1046 21.1046 21 20 21H17C15.8954 21 15 20.1046 15 19V14C15 12.8954 15.8954 12 17 12H20C20 7.58172 16.4183 4 12 4ZM4 14V19H7V14H4ZM17 14V19H20V14H17Z"></path></svg>
               Audiobooks
@@ -109,10 +109,10 @@ const genres = [...genreCounts.entries()].sort((a, b) => b[1] - a[1]);
           </div>
 
           <div class="mb-4">
-            <label for="genre-filter-select" class="mb-2 block text-xs font-semibold uppercase tracking-wide text-secondary">Genre</label>
+            <label for="genre-filter-select" class="mb-2 block text-xs font-semibold text-secondary">Genre</label>
             <select
               id="genre-filter-select"
-              class="w-full rounded-full border border-gray-200 py-1.5 px-3 text-sm font-semibold tracking-wide bg-gray-100 text-gray-700 focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent"
+              class="w-full rounded-full border border-gray-200 py-1.5 px-3 text-sm font-semibold bg-gray-100 text-gray-700 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
             >
               <option value="">All genres</option>
               {genres.map(([genre, count]) => (
@@ -122,12 +122,12 @@ const genres = [...genreCounts.entries()].sort((a, b) => b[1] - a[1]);
           </div>
 
           <div class="mb-4">
-            <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-secondary">Rating</p>
+            <p class="mb-2 text-xs font-semibold text-secondary">Rating</p>
             <div id="rating-filter" class="flex items-center gap-1" role="group" aria-label="Rating filter">
               {[1, 2, 3, 4, 5].map((n) => (
                 <button
                   type="button"
-                  class="rating-star relative block h-5 w-5 p-0.5 text-gray-300 hover:text-accent transition-colors"
+                  class="rating-star relative block h-5 w-5 p-0.5 text-gray-300 "
                   data-rating-value={n}
                   aria-label={`${n} star${n === 1 ? "" : "s"}`}
                   aria-pressed="false"
@@ -142,7 +142,7 @@ const genres = [...genreCounts.entries()].sort((a, b) => b[1] - a[1]);
           <button
             type="button"
             id="clear-filters"
-            class="w-full rounded-full border border-gray-200 py-1.5 text-sm font-semibold text-gray-700 hover:bg-gray-100 transition-colors"
+            class="w-full rounded-full border border-gray-200 py-1.5 text-sm font-semibold text-gray-700 hover:bg-gray-100 "
           >
             Clear filters
           </button>
@@ -162,9 +162,9 @@ const genres = [...genreCounts.entries()].sort((a, b) => b[1] - a[1]);
             data-year={year}
             aria-selected={year === defaultYear ? "true" : "false"}
             class:list={[
-              "year-tab shrink-0 px-3 py-2 text-sm font-semibold tracking-wide rounded-full transition-colors",
+              "year-tab shrink-0 px-3 py-2 text-sm font-semibold rounded-full ",
               year === defaultYear
-                ? "bg-orange-600 text-white"
+                ? "bg-primary text-white"
                 : "bg-gray-100 text-gray-700 hover:bg-gray-200",
             ]}
           >
@@ -177,7 +177,7 @@ const genres = [...genreCounts.entries()].sort((a, b) => b[1] - a[1]);
         <label for="year-filter-select" class="sr-only">Filter by year</label>
         <select
           id="year-filter-select"
-          class="w-full rounded-full border border-gray-200 py-2.5 px-4 text-sm font-semibold tracking-wide bg-gray-100 text-gray-700 focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent"
+          class="w-full rounded-full border border-gray-200 py-2.5 px-4 text-sm font-semibold bg-gray-100 text-gray-700 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
         >
           {years.map(({ year, label, books }) => (
             <option value={year} selected={year === defaultYear}>{label} ({books.length})</option>
@@ -211,7 +211,7 @@ const genres = [...genreCounts.entries()].sort((a, b) => b[1] - a[1]);
     </div>
 
     <div class="mt-16 pt-6 border-t border-gray-200 text-sm text-secondary">
-      <p>Last updated on December 30, 2026 | Tracked on <a href="https://www.goodreads.com/user/show/7384813" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">Goodreads</a></p>
+      <p>Last updated on December 30, 2026 | Tracked on <a href="https://www.goodreads.com/user/show/7384813" target="_blank" rel="noopener noreferrer" class="link">Goodreads</a></p>
     </div>
   </div>
 </Base>
@@ -234,7 +234,7 @@ const genres = [...genreCounts.entries()].sort((a, b) => b[1] - a[1]);
     tabs.forEach((tab) => {
       const active = !crossYearMode && tab.dataset.year === currentYear;
       tab.setAttribute('aria-selected', active ? 'true' : 'false');
-      tab.classList.toggle('bg-orange-600', active);
+      tab.classList.toggle('bg-primary', active);
       tab.classList.toggle('text-white', active);
       tab.classList.toggle('bg-gray-100', !active);
       tab.classList.toggle('text-gray-700', !active);
@@ -272,7 +272,7 @@ const genres = [...genreCounts.entries()].sort((a, b) => b[1] - a[1]);
 
   function setAudioToggleStyle(active: boolean) {
     audioToggle.setAttribute('aria-pressed', String(active));
-    audioToggle.classList.toggle('bg-orange-600', active);
+    audioToggle.classList.toggle('bg-primary', active);
     audioToggle.classList.toggle('text-white', active);
     audioToggle.classList.toggle('bg-gray-100', !active);
     audioToggle.classList.toggle('text-gray-700', !active);
@@ -378,7 +378,7 @@ const genres = [...genreCounts.entries()].sort((a, b) => b[1] - a[1]);
     ratingStars.forEach((star) => {
       const value = Number(star.dataset.ratingValue);
       const filled = value <= minRating;
-      star.classList.toggle('text-accent', filled);
+      star.classList.toggle('text-primary', filled);
       star.classList.toggle('text-gray-300', !filled);
       star.setAttribute('aria-pressed', String(value === minRating));
       star.querySelector('.star-filled')!.classList.toggle('hidden', !filled);

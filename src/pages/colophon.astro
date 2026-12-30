@@ -6,7 +6,7 @@ import Base from "../layouts/BaseLayout.astro";
   description="How this site is built: the stack, tools, and design behind reubeningber.com."
 >
   <div class="max-w-3xl">
-    <h1 class="text-4xl font-bold mb-4 text-primary tracking-wide">COLOPHON</h1>
+    <h1 class="text-4xl font-bold mb-4 text-primary">Colophon</h1>
 
     <p class="text-lg leading-relaxed mb-12 text-secondary">
       Notes on how this site is built, for the curious.
@@ -14,23 +14,23 @@ import Base from "../layouts/BaseLayout.astro";
 
     <div class="space-y-10">
       <section>
-        <h2 class="text-2xl font-bold mb-3 text-primary tracking-wide">BUILT WITH</h2>
+        <h2 class="text-2xl font-bold mb-3 text-primary">Built with</h2>
         <p class="text-lg leading-relaxed">
-          The site is built with <a href="https://astro.build" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline font-semibold">Astro</a> and styled with <a href="https://tailwindcss.com" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline font-semibold">Tailwind CSS</a>. It's statically generated — no server, just HTML, CSS, and a little JavaScript. Articles and field notes are written in Markdown using Astro's content collections.
+          The site is built with <a href="https://astro.build" target="_blank" rel="noopener noreferrer" class="link font-semibold">Astro</a> and styled with <a href="https://tailwindcss.com" target="_blank" rel="noopener noreferrer" class="link font-semibold">Tailwind CSS</a>. It's statically generated — no server, just HTML, CSS, and a little JavaScript. Articles and field notes are written in Markdown using Astro's content collections.
         </p>
       </section>
 
       <section>
-        <h2 class="text-2xl font-bold mb-3 text-primary tracking-wide">HOSTING</h2>
+        <h2 class="text-2xl font-bold mb-3 text-primary">Hosting</h2>
         <p class="text-lg leading-relaxed">
-          Deployed on <a href="https://pages.github.com" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline font-semibold">GitHub Pages</a> via GitHub Actions, with DNS on <a href="https://www.cloudflare.com" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline font-semibold">Cloudflare</a>. Images are hosted and optimized through <a href="https://cloudinary.com" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline font-semibold">Cloudinary</a>.
+          Deployed on <a href="https://pages.github.com" target="_blank" rel="noopener noreferrer" class="link font-semibold">GitHub Pages</a> via GitHub Actions, with DNS on <a href="https://www.cloudflare.com" target="_blank" rel="noopener noreferrer" class="link font-semibold">Cloudflare</a>. Images are hosted and optimized through <a href="https://cloudinary.com" target="_blank" rel="noopener noreferrer" class="link font-semibold">Cloudinary</a>.
         </p>
       </section>
 
       <section>
-        <h2 class="text-2xl font-bold mb-3 text-primary tracking-wide">DESIGN</h2>
+        <h2 class="text-2xl font-bold mb-3 text-primary">Design</h2>
         <p class="text-lg leading-relaxed">
-          The logo is set in <a href="https://fonts.google.com/specimen/Rock+Salt" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline font-semibold">Rock Salt</a> from Google Fonts; everything else uses the system font stack.
+          The logo is set in <a href="https://fonts.google.com/specimen/Rock+Salt" target="_blank" rel="noopener noreferrer" class="link font-semibold">Rock Salt</a> from Google Fonts. Headlines and articles are set in <a href="https://fonts.google.com/specimen/Newsreader" target="_blank" rel="noopener noreferrer" class="link font-semibold">Newsreader</a>, and the menus, buttons and dates in <a href="https://fonts.google.com/specimen/Hanken+Grotesk" target="_blank" rel="noopener noreferrer" class="link font-semibold">Hanken Grotesk</a>. The colors are ink on white, with orange for the Open to Work banner and the main button, and a light orange marker under links you hover over.
         </p>
         <p class="text-lg leading-relaxed mt-3">
           The photo of me on the homepage was taken by my wife in front of the Water Lilies at the Musée de l'Orangerie in Paris, France.
@@ -38,23 +38,23 @@ import Base from "../layouts/BaseLayout.astro";
       </section>
 
       <section>
-        <h2 class="text-2xl font-bold mb-3 text-primary tracking-wide">READING PAGE</h2>
+        <h2 class="text-2xl font-bold mb-3 text-primary">Reading page</h2>
         <p class="text-lg leading-relaxed">
-          The <a href="/reading/" class="text-accent hover:underline font-semibold">/reading</a> page is synced weekly from my <a href="https://www.goodreads.com/user/show/7384813" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline font-semibold">Goodreads</a> "read" shelf by a GitHub Action, which uploads new covers to Cloudinary and opens a pull request when it finds anything new. The same action keeps the currently-reading books on <a href="/now/" class="text-accent hover:underline font-semibold">/now</a> in sync with my "currently-reading" shelf.
+          The <a href="/reading/" class="link font-semibold">/reading</a> page is synced weekly from my <a href="https://www.goodreads.com/user/show/7384813" target="_blank" rel="noopener noreferrer" class="link font-semibold">Goodreads</a> "read" shelf by a GitHub Action, which uploads new covers to Cloudinary and opens a pull request when it finds anything new. The same action keeps the currently-reading books on <a href="/now/" class="link font-semibold">/now</a> in sync with my "currently-reading" shelf.
         </p>
       </section>
 
       <section>
-        <h2 class="text-2xl font-bold mb-3 text-primary tracking-wide">ANALYTICS</h2>
+        <h2 class="text-2xl font-bold mb-3 text-primary">Analytics</h2>
         <p class="text-lg leading-relaxed">
-          I use Google Analytics and <a href="https://www.cloudflare.com/web-analytics" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline font-semibold">Cloudflare Web Analytics</a>.
+          I use Google Analytics and <a href="https://www.cloudflare.com/web-analytics" target="_blank" rel="noopener noreferrer" class="link font-semibold">Cloudflare Web Analytics</a>.
         </p>
       </section>
 
       <section>
-        <h2 class="text-2xl font-bold mb-3 text-primary tracking-wide">SOURCE</h2>
+        <h2 class="text-2xl font-bold mb-3 text-primary">Source</h2>
         <p class="text-lg leading-relaxed">
-          The code is open source and available on <a href="https://github.com/reubeningber/reuben" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline font-semibold">GitHub</a>.
+          The code is open source and available on <a href="https://github.com/reubeningber/reuben" target="_blank" rel="noopener noreferrer" class="link font-semibold">GitHub</a>.
         </p>
       </section>
     </div>

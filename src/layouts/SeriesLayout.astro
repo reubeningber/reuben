@@ -53,21 +53,21 @@ const schema = {
     { name: series.title, item: url }
   ]} />
   <div class="max-w-3xl">
-    <h1 class="text-4xl font-bold mb-6 text-primary tracking-wide">{series.title.toUpperCase()}</h1>
+    <h1 class="text-4xl font-bold mb-6 text-primary">{series.title}</h1>
     <p class="text-xl text-gray-700 leading-relaxed mb-12">{series.intro}</p>
 
     {sections.map(sec => (
       <section class="mb-12">
-        <h2 class="text-2xl font-bold text-primary tracking-wide mb-2">{sec.heading.toUpperCase()}</h2>
+        <h2 class="text-2xl font-bold text-primary mb-2">{sec.heading}</h2>
         <hr class="border-gray-200 mb-6" />
         <ul class="space-y-6">
           {sec.posts.map(p => (
             <li>
-              <time datetime={p.data.pubDate.toISOString()} class="text-xs text-secondary font-semibold tracking-wide">
-                {formatDate(p.data.pubDate).toUpperCase()}
+              <time datetime={p.data.pubDate.toISOString()} class="text-xs text-secondary font-semibold">
+                {formatDate(p.data.pubDate)}
               </time>
               <h3 class="text-lg font-bold text-primary leading-snug mt-1">
-                <a href={`/articles/${p.slug}/`} class="hover:text-accent no-underline">{p.data.title}</a>
+                <a href={`/articles/${p.slug}/`} class="no-underline">{p.data.title}</a>
               </h3>
               <p class="text-gray-700 leading-relaxed mt-1">
                 {p.data.subTitle || p.data.description || createExcerpt(p.body)}
@@ -79,7 +79,7 @@ const schema = {
     ))}
 
     <p class="text-lg text-gray-800">
-      New here? <a href="/start-here/" class="text-accent font-semibold underline underline-offset-2">Start here →</a>
+      New here? <a href="/start-here/" class="link font-semibold">Start here</a>
     </p>
   </div>
 </Base>

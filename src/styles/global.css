@@ -7,15 +7,22 @@
   font-family: 'Rock Salt', cursive;
 }
 
-:root { 
+:root {
   --accent: #c2410c;
-  --primary: #1f2937;
-  --secondary: #6b7280;
+  --primary: #1d2433;
+  --secondary: #5b6472;
+  --rule: #e2e5ea;
+  --highlight: #fdba74; /* light orange: the hover mark under links, text selection; ink on it is 10:1 */
+}
+
+::selection {
+  background: var(--highlight);
+  color: var(--primary);
 }
 
 /* Base styling similar to Chris Gittings site */
 body {
-  @apply text-gray-900 leading-relaxed;
+  @apply text-primary leading-relaxed font-sans;
 }
 
 /* Links - clean professional style */
@@ -23,8 +30,45 @@ a {
   @apply text-current no-underline;
 }
 
+/* Hover: a light orange marker under the words, like a highlighter; the text stays ink. */
 a:hover {
-  @apply text-accent;
+  text-decoration-line: underline;
+  text-decoration-color: var(--highlight);
+  text-decoration-thickness: 0.35em;
+  text-underline-offset: -0.15em;
+  text-decoration-skip-ink: none;
+}
+/* The banner is already orange, so its links get a plain white underline. */
+nav[aria-label="Open to work"] a:hover {
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+/* Inline links in running text: ink with a thin underline. */
+.link {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+/* Visible keyboard focus everywhere. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
 
 /* Container with proper max-width for single-column reading */
@@ -34,34 +78,39 @@ a:hover {
 
 /* Typography enhancements */
 h1, h2, h3, h4, h5, h6 {
-  @apply font-bold tracking-wide text-primary;
+  @apply font-serif font-semibold text-primary;
 }
 
 /* Prose styling for article content */
 .prose {
-  @apply text-gray-800;
+  @apply text-primary font-serif;
+  max-width: 42rem; /* about 70 characters at 19px Newsreader */
+  overflow-wrap: break-word; /* long URLs wrap instead of widening the page on phones */
 }
 
 .prose a {
-  @apply text-accent underline hover:no-underline;
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 
 .prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
-  @apply text-primary font-bold;
+  @apply text-primary font-semibold;
 }
 
 /* Code styling */
-code { 
-  @apply rounded px-1 py-0.5 bg-gray-100 text-sm; 
+code {
+  @apply rounded px-1 py-0.5 bg-gray-100 text-sm font-mono;
+}
+
+.prose pre, .prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 /* Enhanced prose styling for blog posts */
-.prose {
-  @apply text-gray-900;
-}
-
 .prose h2 {
-  @apply text-3xl;
+  @apply text-3xl mt-12 mb-4;
 }
 
 .prose h3 {
@@ -73,15 +122,17 @@ code {
 }
 
 .prose p {
-  @apply text-base leading-7 mb-6;
+  font-size: 1.1875rem; /* 19px */
+  line-height: 1.6;
+  @apply mb-6;
 }
 
 .prose hr {
-  @apply border-0 border-t-2 border-gray-200 my-8;
+  @apply border-0 border-t border-rule my-10;
 }
 
 .prose blockquote {
-  @apply border-l-4 border-accent pl-6 italic text-gray-700 my-6;
+  @apply border-l-2 border-primary pl-6 italic my-6;
 }
 
 .prose ul {
@@ -97,12 +148,14 @@ code {
 }
 
 .prose li {
-  @apply mb-2 leading-relaxed;
+  @apply mb-2;
+  font-size: 1.1875rem;
+  line-height: 1.6;
   display: list-item;
 }
 
 .prose li::marker {
-  color: var(--accent);
+  color: var(--secondary);
 }
 
 /* YouTube embeds: full content width at 16:9, overriding the iframe's fixed width/height attributes */
