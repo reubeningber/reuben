@@ -1,0 +1,61 @@
+---
+import Base from "../layouts/BaseLayout.astro";
+import SelectedWorkList from "../components/SelectedWorkList.astro";
+import { workIntro, lookingFor, contactLinks } from "../data/work";
+
+const description =
+  "Reuben Ingber is an engineering leader open to Forward Deployed Engineer, engineering leadership and product engineering roles in NYC or remote. Selected work, resume and contact.";
+---
+<Base
+  title="Work: Reuben Ingber, Engineering Leader Open to New Roles"
+  description={description}
+  ogImage="https://reubeningber.com/og/work.png"
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://reubeningber.com/work/#webpage",
+    "url": "https://reubeningber.com/work/",
+    "name": "Work: Reuben Ingber",
+    "isPartOf": { "@id": "https://reubeningber.com/#website" },
+    "about": { "@id": "https://reubeningber.com/#person" },
+    "description": description,
+    "inLanguage": "en-US"
+  })}></script>
+  <div class="max-w-3xl">
+    <h1 class="text-4xl font-bold mb-6 text-primary">Work</h1>
+
+    <p class="text-xl leading-relaxed mb-8">{workIntro}</p>
+
+    <section aria-labelledby="looking-heading" class="mb-12 p-6 border border-rule rounded-lg">
+      <h2 id="looking-heading" class="text-2xl font-bold mb-3 text-primary">Open to work</h2>
+      <p class="text-lg leading-relaxed mb-4">{lookingFor}</p>
+      <ul class="flex flex-wrap gap-3">
+        {contactLinks.map((link, i) => (
+          <li>
+            <a
+              href={link.href}
+              target={link.external ? "_blank" : undefined}
+              rel={link.external ? "noopener noreferrer" : undefined}
+              class={i === 0
+                ? "btn-primary"
+                : "btn-secondary"}
+            >{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="selected-work" class="mb-12">
+      <h2 id="selected-work" class="text-2xl font-bold mb-4 text-primary scroll-mt-6">Selected work</h2>
+      <SelectedWorkList />
+    </section>
+
+    <section aria-labelledby="site-heading" class="pt-4">
+      <h2 id="site-heading" class="text-2xl font-bold mb-3 text-primary">This site</h2>
+      <p class="text-lg leading-relaxed">
+        This site is a work sample too. It’s built with Astro and AI coding agents, with unit and end-to-end tests, an <a href="https://github.com/reubeningber/reuben/blob/main/AGENTS.md" target="_blank" rel="noopener noreferrer" class="link font-semibold">AGENTS.md</a> guide for the agents and a <a href="/changelog/" class="link font-semibold">changelog</a> of every change. The <a href="https://github.com/reubeningber/reuben" target="_blank" rel="noopener noreferrer" class="link font-semibold">code is on GitHub</a>.
+      </p>
+    </section>
+  </div>
+</Base>

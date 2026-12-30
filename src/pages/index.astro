@@ -1,8 +1,11 @@
 ---
 import Base from "../layouts/BaseLayout.astro";
-import PostList from "../components/PostList.astro";
+import PostCard from "../components/PostCard.astro";
+import SelectedWorkList from "../components/SelectedWorkList.astro";
 import { getCollection } from 'astro:content';
 import { isPublished } from '../utils/publish';
+import { formatPostDate } from '../utils/content';
+import { homepageAiPosts } from '../data/series';
 
 const cloudName = import.meta.env.PUBLIC_CLOUDINARY_CLOUD_NAME;
 
@@ -11,18 +14,31 @@ const recentNotes = (await getCollection('field-notes'))
   .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
   .slice(0, 3);
 
-// Hero image. .container is max-w-4xl with px-6, so the image never renders wider than 848px.
-const heroUrl = (w) => `https://res.cloudinary.com/${cloudName}/image/upload/f_auto,q_auto,w_${w}/v1761245976/web_assets/reuben_ingber_october_2025.jpg`;
-const heroSrcset = [480, 640, 848, 1200, 1696].map(w => `${heroUrl(w)} ${w}w`).join(', ');
-const heroSizes = '(max-width: 896px) calc(100vw - 3rem), 848px';
+const allPosts = await getCollection('posts');
+const aiPosts = homepageAiPosts
+  .map(slug => allPosts.find(p => p.slug === slug))
+  .filter((p): p is NonNullable<typeof p> => Boolean(p && isPublished(p.data.pubDate, p.data.draft)));
+
+// Portrait: 4:5 beside the statement on desktop, a 3:2 crop under it on a phone.
+const portrait = 'v1761245976/web_assets/reuben_ingber_october_2025.jpg';
+const portraitUrl = (crop, w) => `https://res.cloudinary.com/${cloudName}/image/upload/f_auto,q_auto,c_fill,g_face,${crop},w_${w}/${portrait}`;
+const tallSrcset = [240, 360, 480, 720].map(w => `${portraitUrl('ar_4:5', w)} ${w}w`).join(', ');
+const wideSrcset = [480, 720, 960, 1440].map(w => `${portraitUrl('ar_3:2', w)} ${w}w`).join(', ');
+
+// Three of Reuben's own photos (his picks, from photos.reubeningber.com), each linking to its page there.
+const photos = [
+  { id: 'portfolio/manhattanhenge/20260528-RAI04946', slug: '20260528-RAI04946', alt: "A child on someone's shoulders is silhouetted against the setting sun in a crowd filling 42nd Street" },
+  { id: 'portfolio/paris/20251013-DSC04383', slug: '20251013-DSC04383', alt: 'The Eiffel Tower framed by bridge girders, with love locks on the railing in the foreground' },
+  { id: 'portfolio/urban/20261024-RAI01791', slug: '20261024-RAI01791', alt: 'Commuters wait on a tiled 28th Street subway platform, framed by dark steel columns across the tracks' },
+];
+const photoUrl = (id, w) => `https://res.cloudinary.com/${cloudName}/image/upload/f_auto,q_auto,c_fill,g_auto,ar_4:5,w_${w}/${id}`;
 ---
 
 <Base 
-  title="Reuben Ingber | Engineering Manager, Photographer, Dad"
-  description="Father of two in Queens, New York. Engineering Manager at Business Insider. Runner, photographer, and writer on parenting, engineering, and life."
+  title="Reuben Ingber | Engineering Leader, Photographer, Dad"
+  description="Engineering leader in Queens, New York, most recently at Business Insider and open to new roles. Father of two, runner, photographer, and writer on parenting, engineering, and life."
   isHomepage={true}
 >
-  <link rel="preload" as="image" slot="head" imagesrcset={heroSrcset} imagesizes={heroSizes} fetchpriority="high" />
   <!-- Homepage Structured Data -->
   <script type="application/ld+json" slot="head">
     [
@@ -40,7 +56,7 @@ const heroSizes = '(max-width: 896px) calc(100vw - 3rem), 848px';
         "@type": "WebPage",
         "@id": "https://reubeningber.com/#webpage",
         "url": "https://reubeningber.com/",
-        "name": "Reuben Ingber — Engineering Manager, Runner, Photographer",
+        "name": "Reuben Ingber — Engineering Leader, Runner, Photographer",
         "isPartOf": { "@id": "https://reubeningber.com/#website" },
         "about": { "@id": "https://reubeningber.com/#person" },
         "inLanguage": "en-US",
@@ -53,121 +69,102 @@ const heroSizes = '(max-width: 896px) calc(100vw - 3rem), 848px';
       }
     ]
   </script>
-  <section class="mb-16">
-    <div class="mb-8 relative">
-      <!-- Blur-up placeholder (sits behind the hero until it paints) -->
-      <img 
-        src={`https://res.cloudinary.com/${cloudName}/image/upload/f_auto,w_20,e_blur:2000/v1761245976/web_assets/reuben_ingber_october_2025.jpg`}
-        alt=""
-        aria-hidden="true"
-        class="w-full h-auto rounded-lg object-cover shadow-sm absolute inset-0"
-        width="1600"
-        height="1067"
-      />
-      
-      <!-- Main responsive image: the LCP element, so it's visible immediately rather than faded in on load -->
-      <img 
-        src={heroUrl(1200)}
-        srcset={heroSrcset}
-        sizes={heroSizes}
-        alt="Reuben Ingber" 
-        class="w-full h-auto rounded-lg object-cover shadow-sm relative z-10"
-        width="1600"
-        height="1067"
-        fetchpriority="high"
+  <section class="mb-20 grid gap-8 md:grid-cols-[minmax(0,1fr)_14rem] md:gap-12 items-start">
+    <div>
+      <p class="font-serif font-medium text-primary text-[2rem] leading-[1.15] md:text-5xl md:leading-[1.1]">
+        I lead engineering teams, build with AI agents, write code (when the agents let me), and help teams figure out what to build next.
+      </p>
+      <p class="mt-6 text-lg leading-relaxed max-w-xl">
+        For more than 13 years I've built tools for people who aren't engineers, most recently as an Engineering Manager at Business Insider. Now I'm looking for my next role.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+        <a href="/work/" class="btn-primary">See my work</a>
+        <a href="/reuben-ingber-resume.pdf" class="link font-semibold" download>Download resume</a>
+      </div>
+    </div>
+    <picture>
+      <source media="(min-width: 768px)" srcset={tallSrcset} sizes="14rem" width="480" height="600" />
+      <img
+        src={portraitUrl('ar_3:2', 960)}
+        srcset={wideSrcset}
+        sizes="calc(100vw - 3rem)"
+        alt="Reuben Ingber"
+        width="960"
+        height="640"
+        class="w-full h-auto rounded-md bg-gray-100"
         decoding="async"
       />
-    </div>
-    
-    <div class="prose-lg text-xl max-w-none">
-      <p class="text-gray-800 leading-relaxed mb-4">
-        Father of two and Queens native, I am a runner, a taker of <a href="https://photos.reubeningber.com" class="text-accent underline underline-offset-2">photos</a> and an Engineering Manager at <a href="/start-here/" class="text-accent underline underline-offset-2">Business Insider</a>. 
-      </p>
-
-      <p class="text-gray-800 leading-relaxed mb-4">
-        My most important job is waking up my kids every morning and making sure they have a great day. Professionally, I am building a team and tools to help journalists tell important stories.
-      </p>
-      
-      <p class="text-gray-800 leading-relaxed mb-4">
-        I love playing with my kids, taking photos of them, and running through the streets of New York City. I am married to a beautiful woman who I plan to be dating everyday for the rest of my life.
-      </p>
-      
-      <p class="text-gray-800 leading-relaxed mb-4">
-        I try to make each day unique, set ambitious goals, and love the journey.
-      </p>
-
-      <p class="text-gray-800 leading-relaxed mb-4">
-        Here you'll find my <a href="/articles/" class="text-accent underline underline-offset-2">thoughts</a> on <a href="/articles/category/fatherhood/" class="text-accent underline underline-offset-2">parenting</a>, <a href="/articles/category/engineering-management/" class="text-accent underline underline-offset-2">engineering</a>, the occasional race report, and other musings. You can also check out some of my latest <a href="https://photos.reubeningber.com" class="text-accent underline underline-offset-2">photography</a>.
-      </p>
-
-      <p class="text-gray-800 leading-relaxed mb-4">
-        I love meeting interesting people and hearing their stories. Whether you're a fellow parent, engineer, runner, photographer, or just someone doing meaningful work, I'd love to <a href="/contact/" class="text-accent underline underline-offset-2">connect</a>.
-      </p>
-      
-    </div>
-    
-    <div class="mt-6">
-      <a href="/start-here/" class="inline-block border-2 border-accent text-accent text-xl font-semibold px-6 py-3 hover:bg-accent hover:text-white transition-colors duration-200 no-underline tracking-wide">
-        READ MORE FUN FACTS ABOUT ME HERE.
-      </a>
-    </div>
-    
-    <p class="mt-4 text-xl text-gray-600">Or, here are my most recent articles below.</p>
+    </picture>
   </section>
 
-  <section>
-    <div class="mb-8">
-      <h2 class="text-3xl font-bold mb-4 text-primary tracking-wide">RECENT ARTICLES</h2>
-      <hr class="border-gray-200" />
-    </div>
-    <PostList limit={2} />
-    <div class="mt-8 pt-6 text-right">
-      <a href="/articles/" class="inline-flex items-center gap-1.5 text-accent hover:underline font-semibold text-sm">
-        VIEW ALL ARTICLES
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M13.172 12l-4.95-4.95 1.414-1.414L16 12l-6.364 6.364-1.414-1.414z"/></svg>
-      </a>
-    </div>
+  <section aria-labelledby="selected-work-heading" class="mb-20">
+    <h2 id="selected-work-heading" class="text-3xl mb-4">Selected work</h2>
+    <SelectedWorkList limit={3} />
+    <p class="mt-6"><a href="/work/" class="link font-semibold">All selected work</a></p>
+  </section>
+
+  {aiPosts.length > 0 && (
+    <section aria-labelledby="ai-heading" class="mb-20">
+      <h2 id="ai-heading" class="text-3xl mb-4">Building with AI</h2>
+      {/* On phones the cards scroll sideways and snap, with the next card peeking in; three across from md up. */}
+      <ul class="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-6 -mx-6 px-6 pb-3 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:mx-0 md:px-0 md:pb-0" aria-label="Posts about building with AI">
+        {aiPosts.map(p => (
+          <li class="shrink-0 w-[80%] snap-start flex md:w-auto">
+            <PostCard post={p} compact />
+          </li>
+        ))}
+      </ul>
+      <p class="mt-6"><a href="/building-with-ai/" class="link font-semibold">All posts on building with AI</a></p>
+    </section>
+  )}
+
+  <section aria-labelledby="life-heading" class="mb-20">
+    <h2 id="life-heading" class="text-3xl mb-4">Outside work</h2>
+    <p class="text-lg leading-relaxed max-w-2xl">
+      I'm a dad of two in Queens, a runner and a <a href="https://photos.reubeningber.com" class="link">photographer</a>. I write here about <a href="/parenting/" class="link">parenting</a>, <a href="/adhd-and-motivation/" class="link">ADHD and habits</a>, engineering and the occasional race. <a href="/start-here/" class="link font-semibold">More about me</a>
+    </p>
+    <ul class="mt-8 grid grid-cols-3 gap-2 md:gap-4">
+      {photos.map(photo => (
+        <li>
+          <a href={`https://photos.reubeningber.com/?photo=${photo.slug}`} class="block" aria-label={`${photo.alt}. See it on photos.reubeningber.com`}>
+            <img
+              src={photoUrl(photo.id, 400)}
+              srcset={[200, 300, 400, 600].map(w => `${photoUrl(photo.id, w)} ${w}w`).join(', ')}
+              sizes="(min-width: 896px) 270px, 31vw"
+              alt={photo.alt}
+              width="400"
+              height="500"
+              class="w-full h-auto aspect-[4/5] object-cover rounded-sm bg-gray-100"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-6"><a href="https://photos.reubeningber.com" class="link font-semibold">See more photos</a></p>
   </section>
 
   {recentNotes.length > 0 && (
-    <section class="mt-16">
-      <div class="mb-8">
-        <h2 class="text-3xl font-bold mb-4 text-primary tracking-wide">RECENTLY NOTED</h2>
-        <hr class="border-gray-200" />
-      </div>
-      <div class="space-y-5">
+    <section aria-labelledby="notes-heading">
+      <h2 id="notes-heading" class="text-3xl mb-2">Recently noted</h2>
+      <ul class="border-t border-rule">
         {recentNotes.map(note => {
-          const dateStr = note.data.pubDate.toISOString().split('T')[0];
-          const [year, month, day] = dateStr.split('-');
-          const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-          const formattedDate = `${months[parseInt(month) - 1]} ${parseInt(day)}, ${year}`;
-
           const isLink = note.data.type === 'link' && note.data.url;
-
           return (
-            <div class="flex items-baseline gap-4 py-3 border-b border-gray-100 last:border-b-0">
-              <time class="text-xs text-secondary font-medium whitespace-nowrap w-24 flex-shrink-0">{formattedDate}</time>
-              <p class="text-gray-800 text-sm leading-relaxed flex-1">
-                <a
-                  href={isLink ? note.data.url : `/field-notes/${note.slug}/`}
-                  target={isLink ? '_blank' : undefined}
-                  rel={isLink ? 'noopener noreferrer' : undefined}
-                  class="font-semibold text-primary hover:text-accent transition-colors no-underline"
-                >
-                  {note.data.title}
-                  {isLink && <span class="text-orange-400 ml-1 font-normal">↗</span>}
-                </a>
-              </p>
-            </div>
+            <li class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-6 py-4 border-b border-rule">
+              <time datetime={note.data.pubDate.toISOString()} class="text-sm text-secondary whitespace-nowrap sm:w-28 shrink-0">{formatPostDate(note.data.pubDate)}</time>
+              <a
+                href={isLink ? note.data.url : `/field-notes/${note.slug}/`}
+                target={isLink ? '_blank' : undefined}
+                rel={isLink ? 'noopener noreferrer' : undefined}
+                class="font-semibold text-primary"
+              >{note.data.title}</a>
+            </li>
           );
         })}
-      </div>
-      <div class="mt-6 text-right">
-        <a href="/field-notes/" class="inline-flex items-center gap-1.5 text-accent hover:underline font-semibold text-sm">
-          ALL FIELD NOTES
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M13.172 12l-4.95-4.95 1.414-1.414L16 12l-6.364 6.364-1.414-1.414z"/></svg>
-        </a>
-      </div>
+      </ul>
+      <p class="mt-6"><a href="/field-notes/" class="link font-semibold">All field notes</a></p>
     </section>
   )}
 </Base>

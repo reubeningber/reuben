@@ -4,12 +4,19 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        accent: '#c2410c', // orange-700: 5.2:1 on white (orange-600 was 3.55:1, fails WCAG AA)
-        primary: '#1f2937',
-        secondary: '#6b7280'
+        // Palette (see docs/design.md). Orange is for the Open to Work banner,
+        // the one main button on a page, and (lighter) the mark under links you hover over.
+        accent: '#c2410c', // signal orange: 5.2:1 on white
+        primary: '#1d2433', // ink: headlines, body text, links
+        secondary: '#5b6472', // graphite: dates, captions (5.9:1 on white)
+        rule: '#e2e5ea', // lines between list items
+        highlight: '#fdba74' // light orange: the hover mark under links, text selection, marker highlights
       },
       fontFamily: {
-        sans: ['system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'sans-serif']
+        // Hanken Grotesk for the interface (menu, buttons, dates, banner);
+        // Newsreader for headlines and reading text. Loaded in BaseLayout.astro.
+        sans: ['"Hanken Grotesk"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+        serif: ['Newsreader', 'Georgia', 'Cambria', '"Times New Roman"', 'serif']
       },
       fontSize: {
         'xs': '0.75rem',

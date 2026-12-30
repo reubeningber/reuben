@@ -14,6 +14,10 @@ interface Entry {
 // Routine content publishing (articles, field notes, photos) isn't tracked
 // here; see /articles and /field-notes for that.
 const entries: Entry[] = [
+  { date: "2026-12-30", title: "Redesigned the homepage around my statement and selected work, added a Building with AI topic, a resume PDF and a share image for /work", url: `${REPO}/pull/93` },
+  { date: "2026-12-30", title: "New design system: Newsreader and Hanken Grotesk type, an ink and white palette, sentence-case headings, articles shown as lists, and article pages that fit a phone screen, and a menu button below 1024px so the nav never overlaps the name", url: `${REPO}/pull/92` },
+  { date: "2026-12-30", title: "Updated site copy for the job search: past-tense Business Insider, a work-first homepage bio, open-to-work lines, fixed structured data, and a new llms.txt", url: `${REPO}/pull/91` },
+  { date: "2026-12-30", title: "Added an Open to Work banner on every page, a /work page with selected work, and a /resume page", url: `${REPO}/pull/90` },
   { date: "2026-12-30", title: "Made the Goodreads reading sync fail visibly when a genre lookup fails", url: `${REPO}/pull/96` },
   { date: "2026-12-30", title: "Added Netlify deploy previews for pull requests (production stays on GitHub Pages)", url: `${REPO}/pull/89` },
   { date: "2026-11-30", title: "Added a TINKERING section to /now", url: `${REPO}/pull/82` },
@@ -86,20 +90,20 @@ for (const entry of entries) {
   description="A running log of changes to reubeningber.com — new pages, features, and site engineering, going back to launch."
 >
   <div class="max-w-3xl">
-    <h1 class="text-4xl font-bold mb-4 text-primary tracking-wide">CHANGELOG</h1>
+    <h1 class="text-4xl font-bold mb-4 text-primary">Changelog</h1>
 
     <p class="text-lg leading-relaxed mb-12 text-secondary">
-      A running log of changes to this site — new pages, features, and engineering — going back to launch. Routine content (articles, field notes) isn't tracked here; see <a href="/articles/" class="text-accent hover:underline">Articles</a> and <a href="/field-notes/" class="text-accent hover:underline">Field Notes</a> for that.
+      A running log of changes to this site — new pages, features, and engineering — going back to launch. Routine content (articles, field notes) isn't tracked here; see <a href="/articles/" class="link">Articles</a> and <a href="/field-notes/" class="link">Field Notes</a> for that.
     </p>
 
     <div class="space-y-10">
       {months.map(({ label, entries: monthEntries }) => (
         <section>
-          <h2 class="text-sm font-bold mb-3 text-secondary tracking-widest uppercase">{label}</h2>
+          <h2 class="text-sm font-bold mb-3 text-secondary">{label}</h2>
           <ul class="space-y-3 border-l-2 border-gray-200 pl-5">
             {monthEntries.map((entry) => (
               <li class="text-lg leading-relaxed">
-                <a href={entry.url} target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">
+                <a href={entry.url} target="_blank" rel="noopener noreferrer" class="">
                   {entry.title}
                 </a>
                 <span class="block text-sm text-secondary">
@@ -113,7 +117,7 @@ for (const entry of entries) {
     </div>
 
     <div class="mt-16 pt-6 border-t border-gray-200 text-sm text-secondary">
-      <p>Sourced from the <a href={`${REPO}/commits/main`} target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">commit history</a> on GitHub.</p>
+      <p>Sourced from the <a href={`${REPO}/commits/main`} target="_blank" rel="noopener noreferrer" class="link">commit history</a> on GitHub.</p>
     </div>
   </div>
 </Base>

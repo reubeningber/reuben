@@ -1,0 +1,23 @@
+/* Extra print styles for public/reuben-ingber-resume.pdf (see make-resume-pdf.sh).
+   The fonts are the site's own, loaded from local files downloaded by the script. */
+@font-face { font-family: "Newsreader"; src: url("fonts/Newsreader.ttf"); font-weight: 200 800; font-style: normal; }
+@font-face { font-family: "Newsreader"; src: url("fonts/Newsreader-Italic.ttf"); font-weight: 200 800; font-style: italic; }
+@font-face { font-family: "Hanken Grotesk"; src: url("fonts/HankenGrotesk.ttf"); font-weight: 100 900; }
+
+@page {
+  size: Letter;
+  margin: 0.55in 0.65in;
+  @bottom-right { content: counter(page) " of " counter(pages); font: 8pt "Hanken Grotesk"; color: #5b6472; }
+}
+
+html { font-size: 10.5px; }
+body { background: #fff; }
+header, footer, #mobile-drawer, nav[aria-label="Open to work"], .print\:hidden { display: none !important; }
+main, .container { max-width: none !important; padding: 0 !important; margin: 0 !important; }
+article { max-width: none !important; }
+article > header { display: block !important; }
+h1 { font-size: 2.6rem !important; }
+h2 { break-after: avoid; }
+h3 { break-after: avoid; }
+li { break-inside: avoid; }
+a { text-decoration: none !important; color: inherit !important; }

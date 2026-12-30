@@ -42,13 +42,13 @@ const renderedEntries = await Promise.all(
   <div class="max-w-2xl mx-auto px-4">
     <div class="mb-10 mt-4 flex items-center justify-between">
       <div>
-        <h1 class="text-3xl font-bold tracking-wide text-primary uppercase mb-2">Field Notes</h1>
+        <h1 class="text-3xl font-bold text-primary mb-2">Field Notes</h1>
         <p class="text-gray-500 text-sm">Links, images, and things worth sharing.</p>
       </div>
       <a
         href="/field-notes/rss.xml"
         title="Field Notes RSS feed"
-        class="flex items-center gap-1.5 text-xs font-semibold text-gray-400 hover:text-orange-500 transition-colors no-underline flex-shrink-0"
+        class="flex items-center gap-1.5 text-xs font-semibold text-gray-400 transition-colors no-underline flex-shrink-0"
       >
         <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
           <path d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19.01 7.38 20 6.18 20 4.98 20 4 19.01 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1z"/>
@@ -65,13 +65,13 @@ const renderedEntries = await Promise.all(
 
         return (
           <article class="border-b border-gray-100 pb-10 last:border-b-0">
-            <div class="text-xs text-gray-400 font-medium mb-3 tracking-wide uppercase">
-              <a href={`/field-notes/${entry.slug}/`} class="hover:text-orange-500 transition-colors no-underline">
+            <div class="text-xs text-gray-400 font-medium mb-3">
+              <a href={`/field-notes/${entry.slug}/`} class="transition-colors no-underline">
                 <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
               </a>
               <span class="mx-2 text-gray-200">·</span>
               <span class={
-                type === 'link' ? 'text-orange-500' :
+                type === 'link' ? 'text-secondary' :
                 type === 'image' ? 'text-blue-400' :
                 type === 'slideshow' ? 'text-blue-400' :
                 type === 'video' ? 'text-blue-400' :
@@ -80,19 +80,19 @@ const renderedEntries = await Promise.all(
             </div>
 
             {/* Title — links out for link type, plain for others */}
-            <h2 class="text-xl font-bold text-primary tracking-wide mb-4 leading-snug">
+            <h2 class="text-xl font-bold text-primary mb-4 leading-snug">
               {type === 'link' && url ? (
                 <a
                   href={url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="hover:text-orange-600 transition-colors no-underline"
+                  class="transition-colors no-underline"
                 >
-                  {title.toUpperCase()}
-                  <span class="inline-block ml-1 text-orange-400 text-sm font-normal">↗</span>
+                  {title}
+                  <span class="inline-block ml-1 text-secondary text-sm font-normal">↗</span>
                 </a>
               ) : (
-                <span>{title.toUpperCase()}</span>
+                <span>{title}</span>
               )}
             </h2>
 
@@ -151,14 +151,14 @@ const renderedEntries = await Promise.all(
     {(page.url.prev || page.url.next) && (
       <nav class="flex items-center justify-between py-10 border-t border-gray-100 mt-10">
         {page.url.prev ? (
-          <a href={page.url.prev} class="text-sm font-semibold text-orange-600 hover:text-orange-700 no-underline">
-            ← Newer
+          <a href={page.url.prev} class="text-sm font-semibold text-primary no-underline">
+            Newer
           </a>
         ) : <span />}
         <span class="text-xs text-gray-400">Page {page.currentPage} of {page.lastPage}</span>
         {page.url.next ? (
-          <a href={page.url.next} class="text-sm font-semibold text-orange-600 hover:text-orange-700 no-underline">
-            Older →
+          <a href={page.url.next} class="text-sm font-semibold text-primary no-underline">
+            Older
           </a>
         ) : <span />}
       </nav>
