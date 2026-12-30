@@ -39,27 +39,27 @@ function isActive(href: string, external?: boolean) {
         )}
       </a>
 
-      <!-- Desktop nav -->
-      <nav aria-label="Main" class="hidden sm:flex items-center space-x-3 sm:space-x-6 lg:space-x-8">
+      <!-- Desktop nav: from 1024px (lg). Below that the hamburger takes over, so a phone held sideways (about 850 to 930px) never squeezes the nav into the handwritten name. -->
+      <nav aria-label="Main" class="hidden lg:flex items-center space-x-8">
         {nav.map((item) => (
           <a
             href={item.href}
             target={item.external ? '_blank' : undefined}
             rel={item.external ? 'noopener noreferrer' : undefined}
-            class={`px-1 sm:px-3 py-2 text-sm font-medium whitespace-nowrap ${isActive(item.href, item.external) ? 'text-primary underline underline-offset-8 decoration-2' : 'text-primary'}`}
+            class={`px-3 py-2 text-sm font-medium whitespace-nowrap ${isActive(item.href, item.external) ? 'text-primary underline underline-offset-8 decoration-2' : 'text-primary'}`}
           >
             {item.label}
           </a>
         ))}
       </nav>
 
-      <!-- Hamburger button (mobile only) -->
+      <!-- Hamburger button (below 1024px) -->
       <button
         id="menu-toggle"
         aria-label="Open navigation menu"
         aria-expanded="false"
         aria-controls="mobile-drawer"
-        class="sm:hidden flex flex-col justify-center items-center w-10 h-10 gap-1.5 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        class="lg:hidden flex flex-col justify-center items-center w-10 h-10 gap-1.5 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
       >
         <span class="block w-6 h-0.5 bg-gray-800"></span>
         <span class="block w-6 h-0.5 bg-gray-800"></span>
@@ -78,7 +78,7 @@ function isActive(href: string, external?: boolean) {
   aria-modal="true"
   aria-label="Navigation menu"
   inert
-  class="print:hidden fixed inset-0 bg-white z-50 -translate-x-full transition-transform duration-300 ease-in-out sm:hidden flex flex-col"
+  class="print:hidden fixed inset-0 bg-white z-50 -translate-x-full transition-transform duration-300 ease-in-out lg:hidden flex flex-col"
 >
   <!-- Drawer header -->
   <div class="flex items-center justify-between px-6 py-5 border-b border-gray-100">
