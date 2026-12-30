@@ -4,13 +4,13 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // Palette (see docs/design.md). Orange is reserved for the Open to Work
-        // banner and the one main button on a page.
+        // Palette (see docs/design.md). Orange is for the Open to Work banner,
+        // the one main button on a page, and (lighter) the mark under links you hover over.
         accent: '#c2410c', // signal orange: 5.2:1 on white
         primary: '#1d2433', // ink: headlines, body text, links
         secondary: '#5b6472', // graphite: dates, captions (5.9:1 on white)
         rule: '#e2e5ea', // lines between list items
-        pencil: '#a8d8ea' // blue pencil: link hover and text selection only
+        highlight: '#fdba74' // light orange: the hover mark under links, text selection, marker highlights
       },
       fontFamily: {
         // Hanken Grotesk for the interface (menu, buttons, dates, banner);

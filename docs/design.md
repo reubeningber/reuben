@@ -1,7 +1,7 @@
 # Design system
 
-The site is ink on white paper, with orange kept for the one thing to click and a
-light blue, like an editor's pencil, for hover and selection. The look comes from
+The site is ink on white paper, with orange kept for the one thing to click and the
+banner, and a light orange marker under links you hover over. The look comes from
 Reuben's own world (newsroom tools, editing marks and his photographs), not from
 icons, gradients or cards.
 
@@ -14,7 +14,7 @@ icons, gradients or cards.
 | Graphite | `#5b6472` | `secondary` | Dates, captions, secondary text |
 | Rule | `#e2e5ea` | `rule` | Lines between list items |
 | Signal orange | `#c2410c` | `accent` | The Open to Work banner and the one main button on a page |
-| Blue pencil | `#a8d8ea` | `pencil` | Link hover and text selection only |
+| Light orange | `#fdba74` | `highlight` | The mark under a link you hover over (text stays ink), text selection and marker highlights |
 
 Tokens live in `tailwind.config.cjs`, with matching CSS variables in
 `src/styles/global.css`.
