@@ -25,13 +25,13 @@ const portraitUrl = (crop, w) => `https://res.cloudinary.com/${cloudName}/image/
 const tallSrcset = [240, 360, 480, 720].map(w => `${portraitUrl('ar_4:5', w)} ${w}w`).join(', ');
 const wideSrcset = [480, 720, 960, 1440].map(w => `${portraitUrl('ar_3:2', w)} ${w}w`).join(', ');
 
-// Three of Reuben's own photos, linking to his photo site.
+// Three of Reuben's own photos (his picks, from photos.reubeningber.com), each linking to its page there.
 const photos = [
-  { id: 'v1761061487/paris-october-2025/20251013-DSC04348.jpg', alt: 'The Eiffel Tower framed by leaves and an apartment building on a grey day' },
-  { id: 'v1780338178/web_assets/20260517-RAI04171.jpg', alt: 'Two kids smiling on a boat ride at an amusement park' },
-  { id: 'v1786047514/web_assets/000588280017.jpg', alt: 'A silver sports car parked on a tree-lined street, shot on film' },
+  { id: 'portfolio/manhattanhenge/20260528-RAI04946', slug: '20260528-RAI04946', alt: "A child on someone's shoulders is silhouetted against the setting sun in a crowd filling 42nd Street" },
+  { id: 'portfolio/paris/20251013-DSC04383', slug: '20251013-DSC04383', alt: 'The Eiffel Tower framed by bridge girders, with love locks on the railing in the foreground' },
+  { id: 'portfolio/urban/20261024-RAI01791', slug: '20261024-RAI01791', alt: 'Commuters wait on a tiled 28th Street subway platform, framed by dark steel columns across the tracks' },
 ];
-const photoUrl = (id, w) => `https://res.cloudinary.com/${cloudName}/image/upload/f_auto,q_auto,c_fill,g_auto,ar_1:1,w_${w}/${id}`;
+const photoUrl = (id, w) => `https://res.cloudinary.com/${cloudName}/image/upload/f_auto,q_auto,c_fill,g_auto,ar_4:5,w_${w}/${id}`;
 ---
 
 <Base 
@@ -121,15 +121,15 @@ const photoUrl = (id, w) => `https://res.cloudinary.com/${cloudName}/image/uploa
     <ul class="mt-8 grid grid-cols-3 gap-2 md:gap-4">
       {photos.map(photo => (
         <li>
-          <a href="https://photos.reubeningber.com" class="block" aria-label={`${photo.alt}. More photos at photos.reubeningber.com`}>
+          <a href={`https://photos.reubeningber.com/?photo=${photo.slug}`} class="block" aria-label={`${photo.alt}. See it on photos.reubeningber.com`}>
             <img
               src={photoUrl(photo.id, 400)}
               srcset={[200, 300, 400, 600].map(w => `${photoUrl(photo.id, w)} ${w}w`).join(', ')}
               sizes="(min-width: 896px) 270px, 31vw"
               alt={photo.alt}
               width="400"
-              height="400"
-              class="w-full h-auto aspect-square object-cover rounded-sm bg-gray-100"
+              height="500"
+              class="w-full h-auto aspect-[4/5] object-cover rounded-sm bg-gray-100"
               loading="lazy"
               decoding="async"
             />

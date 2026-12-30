@@ -42,7 +42,7 @@ src/
     Breadcrumbs.astro   # Breadcrumb nav component
     ReadingCover.astro  # Book cover card for /reading — hover-reveals a genre badge (top-left) and a 5-star rating row (bottom); data-title/data-author/data-audio/data-rating/data-genre attrs drive client-side filtering
   pages/
-    index.astro                         # Homepage — statement with portrait, top 3 selected work, 3 Building with AI posts (homepageAiPosts in series.ts), a short bio with 3 photos, recent field notes
+    index.astro                         # Homepage — statement with portrait, top 3 selected work, 3 Building with AI posts (homepageAiPosts in series.ts), a short bio with 3 of his photos (each linking to its photos.reubeningber.com page), recent field notes
     articles/index.astro                # All articles — full PostList
     articles/[...slug].astro            # Individual post pages
     articles/category/[category].astro  # Category archive pages
